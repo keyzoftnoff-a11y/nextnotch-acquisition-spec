@@ -15,7 +15,7 @@ Utilise Claude Opus 5.6 si réellement disponible dans le harness de constructio
 6. Content Engine, Monid, veille sociale et organique.
 7. Architecture données/CLI/jobs et intégration T3.
 8. Obsidian, graphe et échanges avec le second cerveau.
-9. Design produit, ergonomie et anti-friction.
+9. Design produit, ergonomie et anti-friction : un spécialiste dédié au Brain Galaxy, recherche visuelle et prototype de graphe interactif. Il consulte le vrai skill Impeccable (ou un meilleur outil argumenté) et fait relire le rendu par un agent de design indépendant. Voir DESIGN.md.
 10. Sécurité, permissions, licences, conformité et tests de contrats.
 Puis lance les agents de construction sur les lots disjoints et au moins un auditeur final indépendant. Le coordinateur arbitre, fige les interfaces entre lots et intègre les livrables. Chaque agent lit intégralement les fichiers pertinents, cite chemins et commits, et rend un rapport compact avec preuves. Planifie les dépendances avant les modifications; partage les artefacts versionnés/contrats, jamais les secrets. Si 20 agents apportent un avantage réel, swarm de 20. Si le harness n'offre pas autant de sous-agents, lance le maximum supporté et réalise séquentiellement les rôles restants en signalant la limite; n'invente aucune exécution. N'exécute pas de scripts tiers avant revue. Revue des licences avant réutilisation [voir SOURCES].
 Produit un dossier RESEARCH/ avec un inventaire de capacités et décisions : déjà couvert, meilleur ailleurs, complément, doublon, conflit, rejet. Pour chaque : source fichier+commit, détail exact utile, où il s'intègre, raison. Ne généralise pas les chiffres marketing des auteurs.
