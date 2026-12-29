@@ -186,9 +186,9 @@
     },
     {
       "id": "A01",
-      "assertion": "Registre FR public réel sur petit lot autorisé : SIREN, activité, source, date et identité exacte.",
+      "assertion": "Registre FR : contrat portable sur fixture (SIREN, activité, source, date et identité exacte), puis petit lot public réel autorisé en live conditionnel (BLOQUÉ si réseau inaccessible, commande de reprise).",
       "file": "docs/CHECKLIST.md",
-      "gate": "portable"
+      "gate": "portable+live-conditional"
     },
     {
       "id": "A02",
@@ -306,7 +306,7 @@
     },
     {
       "id": "A21",
-      "assertion": "Au moins 10 PME FR testées en lecture publique gratuite limitée, champs inconnus marqués; revue indépendante de vérité et aucun contact.",
+      "assertion": "Contrat portable sur 10 PME FR fictives, champs inconnus marqués et revue indépendante, aucun contact. Live conditionnel sur au moins 10 PME FR en lecture publique gratuite limitée, mêmes contrôles, BLOQUÉ si réseau inaccessible avec commande de reprise.",
       "file": "docs/CHECKLIST.md",
       "gate": "portable+live-conditional",
       "live_condition": "public-network"
@@ -319,9 +319,9 @@
     },
     {
       "id": "P02",
-      "assertion": "Registre public adapter : live free (A01) + contract 429/timeout/unknown.",
+      "assertion": "Registre public : contrat portable de succès, 429, timeout et unknown. Live gratuit conditionnel selon A01/A21, BLOQUÉ si réseau inaccessible avec commande de reprise.",
       "file": "docs/CHECKLIST.md",
-      "gate": "portable"
+      "gate": "portable+live-conditional"
     },
     {
       "id": "P03",
@@ -385,7 +385,7 @@
     },
     {
       "id": "P13",
-      "assertion": "Meta Ads Insights read-only + Ad Library coverage distinct; aucune mutation campagne.",
+      "assertion": "Meta Ads Insights uniquement (optional-contract), lecture seule sans mutation de campagne. Meta Ad Library est vérifiée séparément par les contrats obligatoires PC-ADLIB.",
       "file": "docs/CHECKLIST.md",
       "gate": "optional-contract"
     },
@@ -729,7 +729,7 @@
     },
     {
       "id": "L12",
-      "assertion": "E2E fictif qualification→appel→RDV→proposition→signature→onboarding→T3→QA→livraison→facture→paiement/support. Échec/relance/reprise inclus.",
+      "assertion": "E2E fictif qualification → appel → setting et pré-RDV anti no-show → R1 → suivi post-RDV → proposition → signature → onboarding 72h → production/T3/Preview → QA → livraison → rapport du lundi → bilans J30/J45/J75 → fin de cycle à 90 jours → facture → paiement/support. Vérifier aussi échec, relance et reprise.",
       "file": "docs/CHECKLIST.md",
       "gate": "portable"
     },
@@ -1090,7 +1090,7 @@
     },
     {
       "id": "Q03",
-      "assertion": "Fav/follows publics pertinents des deux et 3–5 OS alternatifs, pas classement étoiles.",
+      "assertion": "Recouper les favoris et abonnements publics pertinents de gquthier et hippovlt uniquement, sans classement par étoiles ni audit d’autres OS.",
       "file": "docs/CHECKLIST.md",
       "gate": "portable"
     },
@@ -1752,31 +1752,46 @@
       "id": "PC-FREEAPI-01",
       "assertion": "Inbound fixture canonical (Reddit/TikTok/YouTube) : réponse exacte et source/date, pas de données inventées.",
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "portable",
+      "optional": false,
+      "live": false,
+      "provider": "FreeAPI"
     },
     {
       "id": "PC-FREEAPI-02",
       "assertion": "Timeout/429/quota : bascule gratuite propre vers/depuis Monid, aucun fallback payant silencieux.",
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "portable",
+      "optional": false,
+      "live": false,
+      "provider": "FreeAPI"
     },
     {
       "id": "PC-FREEAPI-03",
       "assertion": "Réponse malformed ou partielle : erreur de schema ou champ inconnu, aucun faux verified.",
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "portable",
+      "optional": false,
+      "live": false,
+      "provider": "FreeAPI"
     },
     {
       "id": "PC-FREEAPI-04",
       "assertion": "Cancel pendant requête et même request ID : résultat tardif ignoré, aucun doublon.",
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "portable",
+      "optional": false,
+      "live": false,
+      "provider": "FreeAPI"
     },
     {
       "id": "PC-FREEAPI-05",
       "assertion": "Contrat OK avec fixture : UI distingue contrat PASS vs live NON VÉRIFIÉ, aucune dépense par test connexion.",
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "portable",
+      "optional": false,
+      "live": false,
+      "provider": "FreeAPI"
     },
     {
       "id": "PC-MONR-01",
@@ -2277,7 +2292,7 @@
       "id": "PC-ADS-01",
       "provider": "Meta owned Ads",
       "assertion": "Inbound fixture canonical : réponse exacte et source/date, pas de données inventées.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2286,7 +2301,7 @@
       "id": "PC-ADS-02",
       "provider": "Meta owned Ads",
       "assertion": "Timeout/réseau indisponible : retry borné puis erreur visible.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2295,7 +2310,7 @@
       "id": "PC-ADS-03",
       "provider": "Meta owned Ads",
       "assertion": "429/quota : backoff et arrêt, aucun fallback silencieux.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2304,7 +2319,7 @@
       "id": "PC-ADS-04",
       "provider": "Meta owned Ads",
       "assertion": "Réponse malformed : erreur de schema, aucun résultat validé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2313,7 +2328,7 @@
       "id": "PC-ADS-05",
       "provider": "Meta owned Ads",
       "assertion": "Réponse partielle/null : champ reste inconnu, pas zéro ni faux verified.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2322,7 +2337,7 @@
       "id": "PC-ADS-06",
       "provider": "Meta owned Ads",
       "assertion": "Même request ID/restart : aucun doublon de données/effet.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2331,7 +2346,7 @@
       "id": "PC-ADS-07",
       "provider": "Meta owned Ads",
       "assertion": "Cancel pendant requête : résultat tardif ignoré.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2340,7 +2355,7 @@
       "id": "PC-ADS-08",
       "provider": "Meta owned Ads",
       "assertion": "Contrat OK avec fixture : UI ne prétend pas READY live.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2349,7 +2364,7 @@
       "id": "PC-ADS-09",
       "provider": "Meta owned Ads",
       "assertion": "Test live si autorisé : preuve date/capability ou statut NON VÉRIFIÉ et instruction précise.",
-      "optional": false,
+      "optional": true,
       "live": true,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "live-conditional"
@@ -2358,7 +2373,7 @@
       "id": "PC-ADS-10",
       "provider": "Meta owned Ads",
       "assertion": "Clé/token absent : OFF, aucune requête authentifiée.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2367,7 +2382,7 @@
       "id": "PC-ADS-11",
       "provider": "Meta owned Ads",
       "assertion": "401 authentification invalide : error, aucune fuite de clé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2376,7 +2391,7 @@
       "id": "PC-ADS-12",
       "provider": "Meta owned Ads",
       "assertion": "403/scope insuffisant : blocked, aucune élévation automatique.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2385,7 +2400,7 @@
       "id": "PC-ADS-13",
       "provider": "Meta owned Ads",
       "assertion": "Aucune dépense par test connexion; changement vers paid interdit.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2628,7 +2643,7 @@
       "id": "PC-GA-01",
       "provider": "GA4",
       "assertion": "Inbound fixture canonical : réponse exacte et source/date, pas de données inventées.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2637,7 +2652,7 @@
       "id": "PC-GA-02",
       "provider": "GA4",
       "assertion": "Timeout/réseau indisponible : retry borné puis erreur visible.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2646,7 +2661,7 @@
       "id": "PC-GA-03",
       "provider": "GA4",
       "assertion": "429/quota : backoff et arrêt, aucun fallback silencieux.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2655,7 +2670,7 @@
       "id": "PC-GA-04",
       "provider": "GA4",
       "assertion": "Réponse malformed : erreur de schema, aucun résultat validé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2664,7 +2679,7 @@
       "id": "PC-GA-05",
       "provider": "GA4",
       "assertion": "Réponse partielle/null : champ reste inconnu, pas zéro ni faux verified.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2673,7 +2688,7 @@
       "id": "PC-GA-06",
       "provider": "GA4",
       "assertion": "Même request ID/restart : aucun doublon de données/effet.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2682,7 +2697,7 @@
       "id": "PC-GA-07",
       "provider": "GA4",
       "assertion": "Cancel pendant requête : résultat tardif ignoré.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2691,7 +2706,7 @@
       "id": "PC-GA-08",
       "provider": "GA4",
       "assertion": "Contrat OK avec fixture : UI ne prétend pas READY live.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2700,7 +2715,7 @@
       "id": "PC-GA-09",
       "provider": "GA4",
       "assertion": "Test live si autorisé : preuve date/capability ou statut NON VÉRIFIÉ et instruction précise.",
-      "optional": false,
+      "optional": true,
       "live": true,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "live-conditional"
@@ -2709,7 +2724,7 @@
       "id": "PC-GA-10",
       "provider": "GA4",
       "assertion": "Clé/token absent : OFF, aucune requête authentifiée.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2718,7 +2733,7 @@
       "id": "PC-GA-11",
       "provider": "GA4",
       "assertion": "401 authentification invalide : error, aucune fuite de clé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2727,7 +2742,7 @@
       "id": "PC-GA-12",
       "provider": "GA4",
       "assertion": "403/scope insuffisant : blocked, aucune élévation automatique.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2736,7 +2751,7 @@
       "id": "PC-GA-13",
       "provider": "GA4",
       "assertion": "Aucune dépense par test connexion; changement vers paid interdit.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2745,7 +2760,7 @@
       "id": "PC-GSC-01",
       "provider": "Search Console",
       "assertion": "Inbound fixture canonical : réponse exacte et source/date, pas de données inventées.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2754,7 +2769,7 @@
       "id": "PC-GSC-02",
       "provider": "Search Console",
       "assertion": "Timeout/réseau indisponible : retry borné puis erreur visible.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2763,7 +2778,7 @@
       "id": "PC-GSC-03",
       "provider": "Search Console",
       "assertion": "429/quota : backoff et arrêt, aucun fallback silencieux.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2772,7 +2787,7 @@
       "id": "PC-GSC-04",
       "provider": "Search Console",
       "assertion": "Réponse malformed : erreur de schema, aucun résultat validé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2781,7 +2796,7 @@
       "id": "PC-GSC-05",
       "provider": "Search Console",
       "assertion": "Réponse partielle/null : champ reste inconnu, pas zéro ni faux verified.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2790,7 +2805,7 @@
       "id": "PC-GSC-06",
       "provider": "Search Console",
       "assertion": "Même request ID/restart : aucun doublon de données/effet.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2799,7 +2814,7 @@
       "id": "PC-GSC-07",
       "provider": "Search Console",
       "assertion": "Cancel pendant requête : résultat tardif ignoré.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2808,7 +2823,7 @@
       "id": "PC-GSC-08",
       "provider": "Search Console",
       "assertion": "Contrat OK avec fixture : UI ne prétend pas READY live.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2817,7 +2832,7 @@
       "id": "PC-GSC-09",
       "provider": "Search Console",
       "assertion": "Test live si autorisé : preuve date/capability ou statut NON VÉRIFIÉ et instruction précise.",
-      "optional": false,
+      "optional": true,
       "live": true,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "live-conditional"
@@ -2826,7 +2841,7 @@
       "id": "PC-GSC-10",
       "provider": "Search Console",
       "assertion": "Clé/token absent : OFF, aucune requête authentifiée.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2835,7 +2850,7 @@
       "id": "PC-GSC-11",
       "provider": "Search Console",
       "assertion": "401 authentification invalide : error, aucune fuite de clé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2844,7 +2859,7 @@
       "id": "PC-GSC-12",
       "provider": "Search Console",
       "assertion": "403/scope insuffisant : blocked, aucune élévation automatique.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2853,7 +2868,7 @@
       "id": "PC-GSC-13",
       "provider": "Search Console",
       "assertion": "Aucune dépense par test connexion; changement vers paid interdit.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2862,7 +2877,7 @@
       "id": "PC-GBP-01",
       "provider": "Business Profile",
       "assertion": "Inbound fixture canonical : réponse exacte et source/date, pas de données inventées.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2871,7 +2886,7 @@
       "id": "PC-GBP-02",
       "provider": "Business Profile",
       "assertion": "Timeout/réseau indisponible : retry borné puis erreur visible.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2880,7 +2895,7 @@
       "id": "PC-GBP-03",
       "provider": "Business Profile",
       "assertion": "429/quota : backoff et arrêt, aucun fallback silencieux.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2889,7 +2904,7 @@
       "id": "PC-GBP-04",
       "provider": "Business Profile",
       "assertion": "Réponse malformed : erreur de schema, aucun résultat validé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2898,7 +2913,7 @@
       "id": "PC-GBP-05",
       "provider": "Business Profile",
       "assertion": "Réponse partielle/null : champ reste inconnu, pas zéro ni faux verified.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2907,7 +2922,7 @@
       "id": "PC-GBP-06",
       "provider": "Business Profile",
       "assertion": "Même request ID/restart : aucun doublon de données/effet.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2916,7 +2931,7 @@
       "id": "PC-GBP-07",
       "provider": "Business Profile",
       "assertion": "Cancel pendant requête : résultat tardif ignoré.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2925,7 +2940,7 @@
       "id": "PC-GBP-08",
       "provider": "Business Profile",
       "assertion": "Contrat OK avec fixture : UI ne prétend pas READY live.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2934,7 +2949,7 @@
       "id": "PC-GBP-09",
       "provider": "Business Profile",
       "assertion": "Test live si autorisé : preuve date/capability ou statut NON VÉRIFIÉ et instruction précise.",
-      "optional": false,
+      "optional": true,
       "live": true,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "live-conditional"
@@ -2943,7 +2958,7 @@
       "id": "PC-GBP-10",
       "provider": "Business Profile",
       "assertion": "Clé/token absent : OFF, aucune requête authentifiée.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2952,7 +2967,7 @@
       "id": "PC-GBP-11",
       "provider": "Business Profile",
       "assertion": "401 authentification invalide : error, aucune fuite de clé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2961,7 +2976,7 @@
       "id": "PC-GBP-12",
       "provider": "Business Profile",
       "assertion": "403/scope insuffisant : blocked, aucune élévation automatique.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -2970,7 +2985,7 @@
       "id": "PC-GBP-13",
       "provider": "Business Profile",
       "assertion": "Aucune dépense par test connexion; changement vers paid interdit.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3096,7 +3111,7 @@
       "id": "PC-GRAPH-01",
       "provider": "Graph drafts",
       "assertion": "Inbound fixture canonical : réponse exacte et source/date, pas de données inventées.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3105,7 +3120,7 @@
       "id": "PC-GRAPH-02",
       "provider": "Graph drafts",
       "assertion": "Timeout/réseau indisponible : retry borné puis erreur visible.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3114,7 +3129,7 @@
       "id": "PC-GRAPH-03",
       "provider": "Graph drafts",
       "assertion": "429/quota : backoff et arrêt, aucun fallback silencieux.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3123,7 +3138,7 @@
       "id": "PC-GRAPH-04",
       "provider": "Graph drafts",
       "assertion": "Réponse malformed : erreur de schema, aucun résultat validé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3132,7 +3147,7 @@
       "id": "PC-GRAPH-05",
       "provider": "Graph drafts",
       "assertion": "Réponse partielle/null : champ reste inconnu, pas zéro ni faux verified.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3141,7 +3156,7 @@
       "id": "PC-GRAPH-06",
       "provider": "Graph drafts",
       "assertion": "Même request ID/restart : aucun doublon de données/effet.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3150,7 +3165,7 @@
       "id": "PC-GRAPH-07",
       "provider": "Graph drafts",
       "assertion": "Cancel pendant requête : résultat tardif ignoré.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3159,7 +3174,7 @@
       "id": "PC-GRAPH-08",
       "provider": "Graph drafts",
       "assertion": "Contrat OK avec fixture : UI ne prétend pas READY live.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3168,7 +3183,7 @@
       "id": "PC-GRAPH-09",
       "provider": "Graph drafts",
       "assertion": "Test live si autorisé : preuve date/capability ou statut NON VÉRIFIÉ et instruction précise.",
-      "optional": false,
+      "optional": true,
       "live": true,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "live-conditional"
@@ -3177,7 +3192,7 @@
       "id": "PC-GRAPH-10",
       "provider": "Graph drafts",
       "assertion": "Clé/token absent : OFF, aucune requête authentifiée.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3186,7 +3201,7 @@
       "id": "PC-GRAPH-11",
       "provider": "Graph drafts",
       "assertion": "401 authentification invalide : error, aucune fuite de clé.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3195,7 +3210,7 @@
       "id": "PC-GRAPH-12",
       "provider": "Graph drafts",
       "assertion": "403/scope insuffisant : blocked, aucune élévation automatique.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"
@@ -3204,7 +3219,7 @@
       "id": "PC-GRAPH-13",
       "provider": "Graph drafts",
       "assertion": "Aucune dépense par test connexion; changement vers paid interdit.",
-      "optional": false,
+      "optional": true,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
       "gate": "optional-contract"

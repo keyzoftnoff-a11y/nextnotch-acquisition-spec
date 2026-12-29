@@ -1,13 +1,21 @@
 # START HERE — Point d'entrée unique (Orchestrateur & Subagents)
 
 ## 0. Règles critiques de l'environnement de build (LIRE EN PREMIER)
-1. **Aucun second cerveau privé sur cette machine** : le vrai vault Obsidian, le vrai fork T3 Code, les vrais comptes/clés et les vrais clients de Monsef **ne sont PAS présents** sur la machine de construction. Ne jamais chercher de dossiers privés, ne jamais bloquer là-dessus : construire et tester tous les bridges/connecteurs contre des **fixtures synthétiques réalistes + contrats stricts**, et marquer honnêtement les branchements privés `NON VÉRIFIÉ (à activer sur le Mac cible)` dans `RELEASE/ETAT.md`.
+1. **Second cerveau & environnement** : le vrai vault privé et les clés de Monsef ne sont PAS sur cette machine. Si un second cerveau compatible existe déjà localement et est explicitement autorisé, s'y adapter en lecture seule sans jamais le modifier ; sinon, ne jamais chercher de chemins privés et ne jamais bloquer : travailler sur **fixtures synthétiques réalistes + contrats stricts** et marquer les branchements privés `NON VÉRIFIÉ (à activer sur le Mac cible)` dans `RELEASE/ETAT.md`.
 2. **Mode 100 % autonome (zéro question humaine)** : ne jamais s'arrêter pour demander validation, poser une question ou attendre « continue ». Enchaîner les 5 vagues automatiquement jusqu'à la livraison finale.
 3. **Priorité absolue au parcours commercial qui fait entrer de l'argent** :
-   - **Premier jalon bloquant dès la fin de Vague 2** : un parcours vertical E2E qui fonctionne réellement (*recherche FR → qualification → audit → cold call → issue → relance → dashboard → reprise après redémarrage*). Aucun module secondaire ne doit retarder ce cœur.
-   - **Effort** : ~75–80 % sur les mécanismes métier/backend/connecteurs actifs ; ~20–25 % sur le frontend moderne React/Vite/Tailwind et 1 passe de polish visuel à la fin.
+   - **Premier jalon bloquant dès la fin de Vague 2** : un parcours vertical E2E qui fonctionne réellement (*recherche FR → qualification → audit → cold call → issue → relance → dashboard → reprise après redémarrage réel du serveur*) via API/CLI sur fixtures, sans dépendre du frontend de Vague 3. Aucun module secondaire ne doit retarder ce cœur.
+   - **Effort** : ~75–80 % sur les mécanismes métier/backend/connecteurs actifs (dont **toutes les capacités utiles de Treg** : discovery, enrichissement, SERP/SEO, recherche — et **FreeAPI / `freeapi.so` Free Social API** interchangeable avec Monid) ; ~20–25 % sur le frontend moderne React/Vite/Tailwind et 1 passe de polish visuel à la fin.
    - **Modules hors gate `PORTABLE-READY` (NE PAS RECODER)** : Google Ads, Meta Ads Insights, MS Graph/Outlook, SMTP/IMAP (importer de `gquthier` si compatible), GA4, Search Console, Business Profile, Tauri v2 (config `src-tauri/` prête pour Mac hors gate), et les 4 layouts 3D de Brain Galaxy (`Agent Floor` + `3d-force-graph` collés en open source, jamais codés à la main).
-   - **Tests fournisseurs en matrice paramétrée** : utiliser **un seul harness de test paramétré** qui exécute les 15 scénarios standards sur chaque adaptateur actif (au lieu de copier-coller 250 tests à la main).
+   - **Tests fournisseurs en matrice paramétrée** : utiliser **un seul harness de test paramétré** pour exécuter les IDs applicables du manifeste sur chaque adaptateur actif.
+
+## 0b. Mini-Brain de build persistant (`STATE/`) — Mémoire partagée anti-dérive
+Pour éviter toute perte de contexte ou contradiction entre les 14 agents (sans consommer de tokens inutiles), l'orchestrateur crée dès la Vague 0 un mini-brain léger dans `STATE/` (**≤ 40 lignes par fichier**, liens explicites entre fiches) :
+- `STATE/INDEX.md` : statut des 5 vagues (`todo/doing/done/blocked`), commits, liens vers les contrats, les décisions et les 14 fiches de passation, tenus par l’orchestrateur seul.
+- `STATE/CONTRACTS.md` : schémas figés (tables SQLite, routes API, codes CLI, types partagés, raccourcis `Alt+1..5` / `1–8`).
+- `STATE/DECISIONS.md` : arbitrages tranchés + licences + sources `gquthier`/`hippovlt` (pointe vers `RESEARCH/DECISIONS.md`).
+- `STATE/handoffs/Rxx.md` : chaque rôle écrit sa propre fiche de **10 lignes max** à la fin de son lot (`[Rxx] Fait | Fichiers | Commande + résultat | Liens | Risques/dépendances`). Aucune vague suivante ne démarre avant que la vague en cours ait livré toutes ses fiches et que l’orchestrateur les ait indexées.
+Chaque subagent ne lit que `STATE/INDEX.md` + `STATE/CONTRACTS.md` + les fichiers `docs/` de sa ligne ci-dessous.
 
 ## 1. Ordre de lecture pour l'orchestrateur (et lui seul)
 1. Ce fichier (`START_HERE.md`)
@@ -27,11 +35,11 @@
 |---|---|---|
 | **V0 · R01 Architecte Contrats & V1** | `V1-DEFECTS.md`, `ARCHITECTURE.md`, `MISSION.md` | `R01–R10`, `F01–F05` + contrat intermodules + fixtures communes |
 | **V0 · R02 Sources & Licences** | `SOURCES.md`, `PROVIDERS.md` | `Q01–Q04` (**strict `gquthier` + `hippovlt` uniquement**) |
-| **V1 · R03 Fondation SQLite & Sécu** | `V1-DEFECTS.md`, `ARCHITECTURE.md` | `R01–R10`, `F01–F18`, `F20` |
+| **V1 · R03 Fondation SQLite & Sécu** | `V1-DEFECTS.md`, `ARCHITECTURE.md`, `PROVIDER-CHECKS.md` | `R01–R10`, `F01–F18`, `F20` + matrice paramétrée unique des IDs `PC-*` applicables |
 | **V1 · R04 CLI, Service Mac & Low-RAM** | `ARCHITECTURE.md` | `F02`, `F04`, `F05`, `F19`, `U25`, `U32` |
 | **V2 · R05 Acquisition, Audit & Treg/Jev** | `MISSION.md` (§2), `PROVIDERS.md` (P0/P1), `SOURCES.md` | `A01–A21`, `P01–P07`, `P19–P21`, `P26–P27`, `PC-REG`, `PC-TRG`, `PC-JEV`, `PC-JSEO`, `PC-SEARCH` |
 | **V2 · R06 Vente, CRM & Cold Call** | `MISSION.md` (§3), `CONTEXT.md`, `PROVIDERS.md` (Messagerie) | `S01–S18`, `P16`, `P19`, `P21`, `PC-GMAIL` + **E2E vertical Vague 2** |
-| **V2 · R07 Contenu, Monid, FreeAPI, AdLib & Shorts** | `MISSION.md` (§4), `PROVIDERS.md` (Social), `SOURCES.md` | `C01–C13`, `P08–P12`, `P14`, `P19`, `P21`, `P23`, `PC-MONR`, `PC-MONT`, `PC-MONY`, `PC-FREEAPI`, `PC-ADLIB`, `PC-IG`, `PC-TT` |
+| **V2 · R07 Contenu, Monid, FreeAPI, Meta Ad Library & Shorts** | `MISSION.md` (§4), `PROVIDERS.md` (Social), `SOURCES.md` | `C01–C13`, `P08–P12`, `P14`, `P19`, `P21`, `P23`, `PC-MONR`, `PC-MONT`, `PC-MONY`, `PC-FREEAPI`, `PC-ADLIB`, `PC-IG`, `PC-TT` |
 | **V2 · R08 Livraison, Preview & Voix locale** | `MISSION.md` (§5), `DESIGN.md` (§5) | `L01–L12`, `U19–U22`, `U28` (voix push-to-talk vers agent) |
 | **V2 · R09 Bridge Brain / T3 / Friday** | `BRAIN-T3.md`, `ARCHITECTURE.md` (Outbox) | `B01–B24` (fixtures synthétiques + contrats) |
 | **V3 · R10 Frontend Core (Aujourd'hui, Acq, Vente)** | `DESIGN.md` (§1–4), `MISSION.md` (§1–3), contrats R01 | `U01–U09`, `U29` (touches `1–8` cold call + `Alt+1..5` / `G+lettre`) |

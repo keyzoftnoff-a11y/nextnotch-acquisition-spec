@@ -1,6 +1,10 @@
 # Checklist atomique V2 (190 assertions)
-**Ne coche rien par anticipation.** Cette liste principale est complétée par [PROVIDER-CHECKS.md](PROVIDER-CHECKS.md), les 251 sous-tests fournisseurs. [CHECKLIST-MANIFEST.json](CHECKLIST-MANIFEST.json) est le registre machine à parser par script de couverture, pas à précharger dans le contexte des agents. Chaque ligne est un identifiant stable avec une assertion observable; produire RELEASE/VERIFICATION.md avec une ligne par ID (y compris les BLOQUÉ). Statuts PASS / FAIL / BLOQUÉ / NON VÉRIFIÉ / N/A (seulement option explicitement facultative et justification). Exécution réelle, référence test et artefact/trace + commit exact. Mock/fixture = preuve du contrat, pas du live. Tous les connecteurs obligatoires ont du code et des tests contractuels même sans clés. Les sous-tests des cases regroupant des variantes doivent être énumérés dans la preuve et tous passer. Voir ACCEPTANCE.md pour la boucle de correction.
+**Ne coche rien par anticipation.** Cette liste principale est complétée par [PROVIDER-CHECKS.md](PROVIDER-CHECKS.md), les 256 sous-tests fournisseurs. [CHECKLIST-MANIFEST.json](CHECKLIST-MANIFEST.json) est le registre machine à parser par script de couverture, pas à précharger dans le contexte des agents. Chaque ligne est un identifiant stable avec une assertion observable; produire RELEASE/VERIFICATION.md avec une ligne par ID (y compris les BLOQUÉ). Statuts PASS / FAIL / BLOQUÉ / NON VÉRIFIÉ / N/A (seulement option explicitement facultative et justification). Exécution réelle, référence test et artefact/trace + commit exact. Mock/fixture = preuve du contrat, pas du live. Tous les connecteurs obligatoires ont du code et des tests contractuels même sans clés. Les sous-tests des cases regroupant des variantes doivent être énumérés dans la preuve et tous passer. Voir ACCEPTANCE.md pour la boucle de correction.
  
+Gates par défaut `portable`. Exceptions :
+- `optional-contract` : P13, P15, P17, P18, P22, P24, P25, U15.
+- `portable+live-conditional` : F19, A01, A21, P02, P21, B01, B04, B18, B19, U19, U20, U28. Le contrat doit passer, le live est consigné séparément.
+
 ## R — Régressions V1
 - [ ] R01 Restaurer backup antérieur après opt-out/suppression : aucun lead réactivé; tombstone durable.
 - [ ] R02 Contact sans provenance : aucun bonus de contact publié.
@@ -36,7 +40,7 @@
 - [ ] F20 Aucun achat/service payant/autosend/publish ou modification de compte lors des tests.
 
 ## A — Acquisition & audit
-- [ ] A01 Registre FR public réel sur petit lot autorisé : SIREN, activité, source, date et identité exacte.
+- [ ] A01 Registre FR : contrat portable sur fixture (SIREN, activité, source, date et identité exacte), puis petit lot public réel autorisé en live conditionnel (BLOQUÉ si réseau inaccessible, commande de reprise).
 - [ ] A02 Filtre activité/NAF, commune/rayon/département, niche/taille configurable : résultat cohérent et paramètres conservés; replay same garage 45.20A (NAF 2008), dual-code, 95.31G (NAF 2025), préserver vintage et SIRET, partial/unknown si filtre non établi.
 - [ ] A03 Pagination après exclusions : remplit limite disponible, indique partiel si nécessaire.
 - [ ] A04 Import CSV et JSON répété ainsi que trois réponses NAF 2008/dual/2025 A02 : dédup SIREN, mêmes IDs, historique CRM et preuve SIRET préservés.
@@ -56,11 +60,11 @@
 - [ ] A18 Audit interne : manque de widget → question métier, jamais besoin/logiciel déduit.
 - [ ] A19 Rapport trois priorités : preuve → question → hypothèse → offre (sites, SaaS métier, auto, IA, marketing/hybride) sans ROI inventé.
 - [ ] A20 Teaser/rapport export HTML imprimable + JSON, preuve, relecture avant éventuel partage.
-- [ ] A21 Au moins 10 PME FR testées en lecture publique gratuite limitée, champs inconnus marqués; revue indépendante de vérité et aucun contact.
+- [ ] A21 Contrat portable sur 10 PME FR fictives, champs inconnus marqués et revue indépendante, aucun contact. Live conditionnel sur au moins 10 PME FR en lecture publique gratuite limitée, mêmes contrôles, BLOQUÉ si réseau inaccessible avec commande de reprise.
 
 ## P — Connecteurs (fonctionnels hors clés via replay, live séparé)
 - [ ] P01 Réglages état, capability, clé sécurisée, dernière vérification, quota/cost, test/déconnexion.
-- [ ] P02 Registre public adapter : live free (A01) + contract 429/timeout/unknown.
+- [ ] P02 Registre public : contrat portable de succès, 429, timeout et unknown. Live gratuit conditionnel selon A01/A21, BLOQUÉ si réseau inaccessible avec commande de reprise.
 - [ ] P03 Treg : véritable client selon API/CLI, requête lookup free + parse preuve; disabled sans clé.
 - [ ] P04 Treg : suffixe free/limite budget vérifié, réservation atomique en concurrence, aucun BYOK fallback paid; refus sinon.
 - [ ] P05 Jev/TypeSafe : classify sur facts, typed choice/score/abstention et coût; no fake score.
@@ -71,7 +75,7 @@
 - [ ] P10 Monid/FreeAPI : quota partagé/cost/cancel/cache, no data fallback.
 - [ ] P11 Meta owned OAuth read-only, scope refusé non connecté.
 - [ ] P12 Meta Instagram media insights : mapping supported metrics et périodes, null unsupported.
-- [ ] P13 Meta Ads Insights read-only + Ad Library coverage distinct; aucune mutation campagne.
+- [ ] P13 Meta Ads Insights uniquement (optional-contract), lecture seule sans mutation de campagne. Meta Ad Library est vérifiée séparément par les contrats obligatoires PC-ADLIB.
 - [ ] P14 TikTok propre compte : endpoint video list + scope et metrics publiques/privées distinctes + option Content Posting API sur clic de validation humaine T3 (jamais auto ni en démo).
 - [ ] P15 GA4 read-only adaptateur et erreur scope/test fixture.
 - [ ] P16 Gmail draft réel (endpoint mock contract test; pas send), compte absent = local.
@@ -136,7 +140,7 @@
 - [ ] L09 Facture/échéance/montant/encaissement séparés; aucun paiement réel automatique.
 - [ ] L10 Support/maintenance, suivi satisfaction et renouvellement, feedback réel.
 - [ ] L11 Upsell/referral suggérés selon preuve et permission, jamais envoyés automatiquement.
-- [ ] L12 E2E fictif qualification→appel→RDV→proposition→signature→onboarding→T3→QA→livraison→facture→paiement/support. Échec/relance/reprise inclus.
+- [ ] L12 E2E fictif qualification → appel → setting et pré-RDV anti no-show → R1 → suivi post-RDV → proposition → signature → onboarding 72h → production/T3/Preview → QA → livraison → rapport du lundi → bilans J30/J45/J75 → fin de cycle à 90 jours → facture → paiement/support. Vérifier aussi échec, relance et reprise.
 
 ## B — Brain/T3 : contrats et synchronisation
 - [ ] B01 Inventaire capacités, paths autorisés localement, CEO/3 ORCH/Dev IDs; aucun privé dans artefact public.
@@ -204,7 +208,7 @@
 ## Q — recherche, livraison, audit
 - [ ] Q01 LeadFactory + Gauthier agency kit : vrais fichiers/commit/licence, décisions par capacité.
 - [ ] Q02 Hippo HOCS/acquisition/relance/retention : vrais docs et verdict par règle.
-- [ ] Q03 Fav/follows publics pertinents des deux et 3–5 OS alternatifs, pas classement étoiles.
+- [ ] Q03 Recouper les favoris et abonnements publics pertinents de gquthier et hippovlt uniquement, sans classement par étoiles ni audit d’autres OS.
 - [ ] Q04 Chaque import/extrait : licence par dossier, preuve source et décision, aucun code à licence ambiguë.
 - [ ] Q05 Rapports RESEARCH, contrats, docs d'installation et exemple config sans clé existent.
 - [ ] Q06 Manifeste du swarm réel : ≥10 rôles effectifs ou limitation documentée, dépendances/owners/effort/runs/preuves.
