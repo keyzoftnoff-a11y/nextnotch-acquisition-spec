@@ -72,7 +72,7 @@
 - [ ] P11 Meta owned OAuth read-only, scope refusé non connecté.
 - [ ] P12 Meta Instagram media insights : mapping supported metrics et périodes, null unsupported.
 - [ ] P13 Meta Ads Insights read-only + Ad Library coverage distinct; aucune mutation campagne.
-- [ ] P14 TikTok propre compte : endpoint video list + scope et metrics publiques/privées distinctes.
+- [ ] P14 TikTok propre compte : endpoint video list + scope et metrics publiques/privées distinctes + option Content Posting API sur clic de validation humaine T3 (jamais auto ni en démo).
 - [ ] P15 GA4 read-only adaptateur et erreur scope/test fixture.
 - [ ] P16 Gmail draft réel (endpoint mock contract test; pas send), compte absent = local.
 - [ ] P17 Graph draft réel (endpoint mock contract test; pas Mail.Send), compte absent = local.
@@ -197,9 +197,9 @@
 - [ ] U27 Quitter immersion stoppe réellement render loop/worker 3D; mesure CPU/RSS idle documentée.
 - [ ] U28 Smoke TTS/STT local Mac ou fixture contract; compter egress et appels LLM nuls pour commande déterministe; live Mac non vérifié si inaccessible.
 - [ ] U29 Stack frontend moderne (React + TypeScript + Vite + Tailwind + composants accessibles Radix/shadcn, TanStack Table, cmdk, Lucide) compilée en `ui-dist/` servie par le backend local ; zéro survivance du CSS brut V1 (`#0f766e` / DOM vanilla manuel).
-- [ ] U30 Design moderne, cohérent et anti-friction sur tous les écrans (Geist/Geist Mono locales, dark par défaut + light toggle, sous-onglets guidés, raccourcis `⌘1`–`⌘5`/`⌘K`, contrastes WCAG AA, zéro CSS brut V1 ni texte illisible).
+- [ ] U30 Design moderne, cohérent et anti-friction sur tous les écrans (Geist/Geist Mono locales, dark par défaut + light toggle, sous-onglets guidés, raccourcis non-conflictuels `Alt+1..5`/`G+lettre`/`⌘K`, touches cold call `1`–`8` désactivées dans les champs texte, contrastes WCAG AA, zéro CSS brut V1).
 - [ ] U31 Vérification visuelle Playwright indépendante des écrans clés (desktop 1440 dark + light, mobile 390) avec captures PNG livrées dans `RELEASE/screenshots/` et correction ciblée de tout défaut visuel/UX majeur.
-- [ ] U32 Mode faible RAM vérifié : utilisable en 1 onglet `localhost`/PWA sans Electron ; coquille Tauri v2 (Rust) générée/documentée en option ; 3D totalement démontée hors onglet Immersion.
+- [ ] U32 Mode faible RAM vérifié : utilisable en 1 onglet `localhost`/PWA sans Electron ; 3D totalement démontée hors onglet Immersion (coquille Tauri v2 Rust optionnelle hors gate portable).
 
 ## Q — recherche, livraison, audit
 - [ ] Q01 LeadFactory + Gauthier agency kit : vrais fichiers/commit/licence, décisions par capacité.

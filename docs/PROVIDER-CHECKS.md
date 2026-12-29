@@ -1,5 +1,5 @@
-# Tests individuels par fournisseur (251)
-Cette liste complète P19. Tester chaque ID sur la vraie couche adaptateur (transport injecté/replay contrôlé), pas une copie de la réponse à partir de l'UI. Codes et chemins de preuve dans le rapport. La fixture teste le contrat, pas l'accès live. Les tests live restent NON VÉRIFIÉ si compte privé/non configuré, pas PASS. L'activation SMTP/IMAP et Google Ads peut être N/A si non retenue, mais SMTP doit avoir garde et guide d'activation; N/A justifié par capability réellement absente/contrat API, pas pour masquer une implémentation absente.
+# Tests individuels par fournisseur (256 — exécutés via 1 matrice paramétrée)
+Cette liste complète P19. **Ne pas copier-coller 256 tests à la main** : implémenter **un seul harness de test paramétré** qui rejoue les scénarios standards sur la vraie couche adaptateur de chaque fournisseur actif (`portable`). Les fournisseurs hors besoin immédiat (`PC-GADS`, `PC-ADS`, `PC-ADLIB`, `PC-GRAPH`, `PC-SMTP`, `PC-GA`, `PC-GSC`, `PC-GBP`) sont en `optional-contract` (hors gate `PORTABLE-READY`, ne pas les recoder). La fixture teste le contrat, pas l'accès live. Les tests live restent `NON VÉRIFIÉ` si compte privé/non configuré, pas `PASS`.
 
 ## Registry FR
 - [ ] PC-REG-01 Inbound fixture canonical : réponse exacte et source/date, pas de données inventées.
@@ -76,6 +76,13 @@ Cette liste complète P19. Tester chaque ID sur la vraie couche adaptateur (tran
 - [ ] PC-SEARCH-12 403/scope insuffisant : blocked, aucune élévation automatique.
 - [ ] PC-SEARCH-13 Budget zéro/paywall : aucune requête facturable, devis ou refus.
 - [ ] PC-SEARCH-14 Deux lots concurrents : réservation atomique, coût maximal jamais dépassé.
+
+## FreeAPI (interchangeable avec Monid)
+- [ ] PC-FREEAPI-01 Inbound fixture canonical (Reddit/TikTok/YouTube) : réponse exacte et source/date, pas de données inventées.
+- [ ] PC-FREEAPI-02 Timeout/429/quota : bascule gratuite propre vers/depuis Monid, aucun fallback payant silencieux.
+- [ ] PC-FREEAPI-03 Réponse malformed ou partielle : erreur de schema ou champ inconnu, aucun faux verified.
+- [ ] PC-FREEAPI-04 Cancel pendant requête et même request ID : résultat tardif ignoré, aucun doublon.
+- [ ] PC-FREEAPI-05 Contrat OK avec fixture : UI distingue contrat PASS vs live NON VÉRIFIÉ, aucune dépense par test connexion.
 
 ## Monid Reddit
 - [ ] PC-MONR-01 Inbound fixture canonical : réponse exacte et source/date, pas de données inventées.

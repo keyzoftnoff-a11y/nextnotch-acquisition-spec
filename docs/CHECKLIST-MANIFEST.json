@@ -1,7 +1,7 @@
 {
   "version": 2,
   "core_count": 190,
-  "provider_count": 251,
+  "provider_count": 256,
   "checks": [
     {
       "id": "R01",
@@ -387,11 +387,11 @@
       "id": "P13",
       "assertion": "Meta Ads Insights read-only + Ad Library coverage distinct; aucune mutation campagne.",
       "file": "docs/CHECKLIST.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "P14",
-      "assertion": "TikTok propre compte : endpoint video list + scope et metrics publiques/privées distinctes.",
+      "assertion": "TikTok propre compte : endpoint video list + scope et metrics publiques/privées distinctes + option Content Posting API sur clic de validation humaine T3 (jamais auto ni en démo).",
       "file": "docs/CHECKLIST.md",
       "gate": "portable"
     },
@@ -399,7 +399,7 @@
       "id": "P15",
       "assertion": "GA4 read-only adaptateur et erreur scope/test fixture.",
       "file": "docs/CHECKLIST.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "P16",
@@ -411,13 +411,13 @@
       "id": "P17",
       "assertion": "Graph draft réel (endpoint mock contract test; pas Mail.Send), compte absent = local.",
       "file": "docs/CHECKLIST.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "P18",
       "assertion": "SMTP/IMAP opt-in : validation DNS, caps, aucun envoi auto et suppression refus.",
       "file": "docs/CHECKLIST.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "P19",
@@ -442,7 +442,7 @@
       "id": "P22",
       "assertion": "Google Ads option : accès reporting autorisé, read-only et jamais de mutation (N/A si option non retenue).",
       "file": "docs/CHECKLIST.md",
-      "gate": "optional",
+      "gate": "optional-contract",
       "optional": true
     },
     {
@@ -455,13 +455,13 @@
       "id": "P24",
       "assertion": "Search Console read-only adaptateur + erreur scope/test fixture.",
       "file": "docs/CHECKLIST.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "P25",
       "assertion": "Business Profile read-only adaptateur + erreur scope/test fixture.",
       "file": "docs/CHECKLIST.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "P26",
@@ -969,7 +969,7 @@
       "id": "U15",
       "assertion": "4 layouts réels + couleurs, même données/edges, prefs persistantes/zoom/inspect/filtres.",
       "file": "docs/CHECKLIST.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "U16",
@@ -1060,7 +1060,7 @@
     },
     {
       "id": "U30",
-      "assertion": "Design moderne, cohérent et anti-friction sur tous les écrans (Geist/Geist Mono locales, dark par défaut + light toggle, sous-onglets guidés, raccourcis `⌘1`–`⌘5`/`⌘K`, contrastes WCAG AA, zéro CSS brut V1 ni texte illisible).",
+      "assertion": "Design moderne, cohérent et anti-friction sur tous les écrans (Geist/Geist Mono locales, dark par défaut + light toggle, sous-onglets guidés, raccourcis non-conflictuels `Alt+1..5`/`G+lettre`/`⌘K`, touches cold call `1`–`8` désactivées dans les champs texte, contrastes WCAG AA, zéro CSS brut V1).",
       "file": "docs/CHECKLIST.md",
       "gate": "portable"
     },
@@ -1072,7 +1072,7 @@
     },
     {
       "id": "U32",
-      "assertion": "Mode faible RAM vérifié : utilisable en 1 onglet `localhost`/PWA sans Electron ; coquille Tauri v2 (Rust) générée/documentée en option ; 3D totalement démontée hors onglet Immersion.",
+      "assertion": "Mode faible RAM vérifié : utilisable en 1 onglet `localhost`/PWA sans Electron ; 3D totalement démontée hors onglet Immersion (coquille Tauri v2 Rust optionnelle hors gate portable).",
       "file": "docs/CHECKLIST.md",
       "gate": "portable"
     },
@@ -1749,6 +1749,36 @@
       "gate": "portable"
     },
     {
+      "id": "PC-FREEAPI-01",
+      "assertion": "Inbound fixture canonical (Reddit/TikTok/YouTube) : réponse exacte et source/date, pas de données inventées.",
+      "file": "docs/PROVIDER-CHECKS.md",
+      "gate": "portable"
+    },
+    {
+      "id": "PC-FREEAPI-02",
+      "assertion": "Timeout/429/quota : bascule gratuite propre vers/depuis Monid, aucun fallback payant silencieux.",
+      "file": "docs/PROVIDER-CHECKS.md",
+      "gate": "portable"
+    },
+    {
+      "id": "PC-FREEAPI-03",
+      "assertion": "Réponse malformed ou partielle : erreur de schema ou champ inconnu, aucun faux verified.",
+      "file": "docs/PROVIDER-CHECKS.md",
+      "gate": "portable"
+    },
+    {
+      "id": "PC-FREEAPI-04",
+      "assertion": "Cancel pendant requête et même request ID : résultat tardif ignoré, aucun doublon.",
+      "file": "docs/PROVIDER-CHECKS.md",
+      "gate": "portable"
+    },
+    {
+      "id": "PC-FREEAPI-05",
+      "assertion": "Contrat OK avec fixture : UI distingue contrat PASS vs live NON VÉRIFIÉ, aucune dépense par test connexion.",
+      "file": "docs/PROVIDER-CHECKS.md",
+      "gate": "portable"
+    },
+    {
       "id": "PC-MONR-01",
       "provider": "Monid Reddit",
       "assertion": "Inbound fixture canonical : réponse exacte et source/date, pas de données inventées.",
@@ -2250,7 +2280,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-02",
@@ -2259,7 +2289,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-03",
@@ -2268,7 +2298,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-04",
@@ -2277,7 +2307,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-05",
@@ -2286,7 +2316,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-06",
@@ -2295,7 +2325,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-07",
@@ -2304,7 +2334,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-08",
@@ -2313,7 +2343,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-09",
@@ -2331,7 +2361,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-11",
@@ -2340,7 +2370,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-12",
@@ -2349,7 +2379,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADS-13",
@@ -2358,7 +2388,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-01",
@@ -2367,7 +2397,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-02",
@@ -2376,7 +2406,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-03",
@@ -2385,7 +2415,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-04",
@@ -2394,7 +2424,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-05",
@@ -2403,7 +2433,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-06",
@@ -2412,7 +2442,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-07",
@@ -2421,7 +2451,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-08",
@@ -2430,7 +2460,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-09",
@@ -2448,7 +2478,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-11",
@@ -2457,7 +2487,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-12",
@@ -2466,7 +2496,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-ADLIB-13",
@@ -2475,7 +2505,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-TT-01",
@@ -2601,7 +2631,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-02",
@@ -2610,7 +2640,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-03",
@@ -2619,7 +2649,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-04",
@@ -2628,7 +2658,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-05",
@@ -2637,7 +2667,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-06",
@@ -2646,7 +2676,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-07",
@@ -2655,7 +2685,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-08",
@@ -2664,7 +2694,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-09",
@@ -2682,7 +2712,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-11",
@@ -2691,7 +2721,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-12",
@@ -2700,7 +2730,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GA-13",
@@ -2709,7 +2739,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-01",
@@ -2718,7 +2748,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-02",
@@ -2727,7 +2757,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-03",
@@ -2736,7 +2766,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-04",
@@ -2745,7 +2775,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-05",
@@ -2754,7 +2784,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-06",
@@ -2763,7 +2793,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-07",
@@ -2772,7 +2802,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-08",
@@ -2781,7 +2811,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-09",
@@ -2799,7 +2829,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-11",
@@ -2808,7 +2838,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-12",
@@ -2817,7 +2847,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GSC-13",
@@ -2826,7 +2856,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-01",
@@ -2835,7 +2865,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-02",
@@ -2844,7 +2874,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-03",
@@ -2853,7 +2883,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-04",
@@ -2862,7 +2892,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-05",
@@ -2871,7 +2901,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-06",
@@ -2880,7 +2910,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-07",
@@ -2889,7 +2919,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-08",
@@ -2898,7 +2928,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-09",
@@ -2916,7 +2946,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-11",
@@ -2925,7 +2955,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-12",
@@ -2934,7 +2964,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GBP-13",
@@ -2943,7 +2973,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GMAIL-01",
@@ -3069,7 +3099,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-02",
@@ -3078,7 +3108,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-03",
@@ -3087,7 +3117,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-04",
@@ -3096,7 +3126,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-05",
@@ -3105,7 +3135,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-06",
@@ -3114,7 +3144,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-07",
@@ -3123,7 +3153,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-08",
@@ -3132,7 +3162,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-09",
@@ -3150,7 +3180,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-11",
@@ -3159,7 +3189,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-12",
@@ -3168,7 +3198,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-GRAPH-13",
@@ -3177,7 +3207,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "portable"
+      "gate": "optional-contract"
     },
     {
       "id": "PC-SMTP-01",

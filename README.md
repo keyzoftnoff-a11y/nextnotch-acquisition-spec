@@ -10,4 +10,4 @@ Aucun engagement de licence concernant un logiciel futur ne résulte de ces docu
 
 [Prompt final prêt à copier-coller](PROMPT.md). Le prompt est le point d'entrée autonome ; `AGENTS.md`, `docs/DESIGN.md` et la checklist constituent les exigences complètes.
 
-La checklist principale contient 190 assertions (dont les gates bloquants Design/Stack/RAM `U29`–`U32`) ; 251 sous-tests fournisseurs complètent la recette (**441 IDs au total**). Le JSON machine (`docs/CHECKLIST-MANIFEST.json`) facilite la vérification de couverture par script.
+La checklist principale contient 190 assertions (dont les gates bloquants Design/Stack/RAM `U29`–`U32`) ; 256 sous-tests fournisseurs (exécutés via 1 matrice paramétrée, avec distinction explicite `portable` vs `optional-contract`) complètent la recette (**446 IDs au total**). Le JSON machine (`docs/CHECKLIST-MANIFEST.json`) facilite la vérification de couverture par script.
