@@ -1,4 +1,4 @@
-# Checklist atomique V2 (186 assertions)
+# Checklist atomique V2 (190 assertions)
 **Ne coche rien par anticipation.** Cette liste principale est complétée par [PROVIDER-CHECKS.md](PROVIDER-CHECKS.md), les 251 sous-tests fournisseurs. [CHECKLIST-MANIFEST.json](CHECKLIST-MANIFEST.json) est le registre machine à parser par script de couverture, pas à précharger dans le contexte des agents. Chaque ligne est un identifiant stable avec une assertion observable; produire RELEASE/VERIFICATION.md avec une ligne par ID (y compris les BLOQUÉ). Statuts PASS / FAIL / BLOQUÉ / NON VÉRIFIÉ / N/A (seulement option explicitement facultative et justification). Exécution réelle, référence test et artefact/trace + commit exact. Mock/fixture = preuve du contrat, pas du live. Tous les connecteurs obligatoires ont du code et des tests contractuels même sans clés. Les sous-tests des cases regroupant des variantes doivent être énumérés dans la preuve et tous passer. Voir ACCEPTANCE.md pour la boucle de correction.
  
 ## R — Régressions V1
@@ -196,6 +196,10 @@
 
 - [ ] U27 Quitter immersion stoppe réellement render loop/worker 3D; mesure CPU/RSS idle documentée.
 - [ ] U28 Smoke TTS/STT local Mac ou fixture contract; compter egress et appels LLM nuls pour commande déterministe; live Mac non vérifié si inaccessible.
+- [ ] U29 Stack frontend moderne (React + TypeScript + Vite + Tailwind + composants accessibles Radix/shadcn, TanStack Table, cmdk, Lucide) compilée en `ui-dist/` servie par le backend local ; zéro survivance du CSS brut V1 (`#0f766e` / DOM vanilla manuel).
+- [ ] U30 Design moderne, cohérent et anti-friction sur tous les écrans (Geist/Geist Mono locales, dark par défaut + light toggle, sous-onglets guidés, raccourcis `⌘1`–`⌘5`/`⌘K`, contrastes WCAG AA, zéro CSS brut V1 ni texte illisible).
+- [ ] U31 Vérification visuelle Playwright indépendante des écrans clés (desktop 1440 dark + light, mobile 390) avec captures PNG livrées dans `RELEASE/screenshots/` et correction ciblée de tout défaut visuel/UX majeur.
+- [ ] U32 Mode faible RAM vérifié : utilisable en 1 onglet `localhost`/PWA sans Electron ; coquille Tauri v2 (Rust) générée/documentée en option ; 3D totalement démontée hors onglet Immersion.
 
 ## Q — recherche, livraison, audit
 - [ ] Q01 LeadFactory + Gauthier agency kit : vrais fichiers/commit/licence, décisions par capacité.
