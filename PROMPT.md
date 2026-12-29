@@ -13,9 +13,9 @@ Tu es l'orchestrateur principal chargé de construire et livrer **NextNotch OS V
 
 ## 1. Ce que tu dois livrer (non négociable)
 1. **Socle V1 réparé & étendu** : reprends le backend Node/TS + SQLite de `acquisition-os` s'il est présent dans ton workspace (sinon construis proprement la base V2 sans bloquer ni demander le ZIP), corrige les **10 régressions V1** (`docs/V1-DEFECTS.md`) et garde les 15 tests d'origine (ou équivalent) verts.
-2. **Croisement borné des sources GitHub (`gquthier` + `hippovlt` + 1 saut max / 5 alternatives max)** :
-   - **Brancher sans recoder** les moteurs lourds compatibles : **Shorts Factory / Content Engine** (`gquthier/shorts-factory`), **Treg open-source** (`superdesigndev/treg`, plus son usage chez `hippovlt`), **Jev / TypeSafe**, **Jev SEO** (`AgriciDaniel/jev-seo`), **Monid ET FreeAPI** (deux adaptateurs distincts avec bascule gratuite sur quota), **Agent Floor** (MIT).
-   - **Distiller sans forker d'app Electron** : idées métier de `leadfactory-os` et règles de contrôle de `hippovlt` (HOCS, relance, honnêteté d'offre) intégrées dans notre SQLite fiable.
+2. **Sources strictes (`gquthier` + `hippovlt` uniquement, pas d'autres OS tiers)** :
+   - **Brancher / coller sans recoder** : **Shorts Factory / Content Engine** (`gquthier/shorts-factory`), **Treg open-source** (`superdesigndev/treg` + usage chez `hippovlt`), **Jev / TypeSafe**, **Jev SEO** (`AgriciDaniel/jev-seo`), **Monid ET FreeAPI** + **Meta Ad Library** (veille/espionnage concurrents sans coût LLM), **Agent Floor** (MIT V1) + **`3d-force-graph`** (MIT) pour Immersion (ne jamais coder de 3D), et SMTP/IMAP importable de `gquthier/autonomous-cold-email` si compatible.
+   - **Distiller sans forker d'app Electron** : logique métier de `leadfactory-os` et règles de contrôle de `hippovlt` (HOCS, relance, honnêteté d'offre), plus les 11 étapes du cycle agence (demandes → setting/pré-RDV anti no-show → R1 → post-RDV → onboarding 72h → production/validation livrable → suivi 90j/rapport lundi/J30-45-75 → fin 90j → pilotage SQL).
 3. **Faible RAM sur Mac (jamais Electron)** : bundle statique `ui-dist/` servi directement par le backend local sur `http://127.0.0.1:4173` (mode principal : 1 onglet navigateur / PWA = 0 app en plus ; coquille Tauri v2 optionnelle hors gate). **Brain Galaxy et Agent Floor** strictement en `React.lazy` et **totalement démontés** hors de leur onglet.
 4. **Parcours anti-friction complets** :
    - `Aujourd'hui` (1+2 priorités, bloc 25 min, brief Friday, retour ≤2 clics) ;

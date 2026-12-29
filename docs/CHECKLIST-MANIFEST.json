@@ -2397,7 +2397,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-02",
@@ -2406,7 +2406,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-03",
@@ -2415,7 +2415,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-04",
@@ -2424,7 +2424,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-05",
@@ -2433,7 +2433,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-06",
@@ -2442,7 +2442,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-07",
@@ -2451,7 +2451,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-08",
@@ -2460,7 +2460,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-09",
@@ -2478,7 +2478,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-11",
@@ -2487,7 +2487,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-12",
@@ -2496,7 +2496,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-ADLIB-13",
@@ -2505,7 +2505,7 @@
       "optional": false,
       "live": false,
       "file": "docs/PROVIDER-CHECKS.md",
-      "gate": "optional-contract"
+      "gate": "portable"
     },
     {
       "id": "PC-TT-01",
