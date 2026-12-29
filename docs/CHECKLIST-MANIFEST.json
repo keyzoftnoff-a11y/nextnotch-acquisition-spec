@@ -192,7 +192,7 @@
     },
     {
       "id": "A02",
-      "assertion": "Filtre activité/NAF, commune/rayon/département, niche/taille configurable : résultat cohérent et paramètres conservés.",
+      "assertion": "Filtre activité/NAF, commune/rayon/département, niche/taille configurable : résultat cohérent et paramètres conservés; replay same garage 45.20A (NAF 2008), dual-code, 95.31G (NAF 2025), préserver vintage et SIRET, partial/unknown si filtre non établi.",
       "file": "docs/CHECKLIST.md",
       "gate": "portable"
     },
@@ -204,7 +204,7 @@
     },
     {
       "id": "A04",
-      "assertion": "Import CSV et JSON répété : dédup SIREN, mêmes IDs.",
+      "assertion": "Import CSV et JSON répété ainsi que trois réponses NAF 2008/dual/2025 A02 : dédup SIREN, mêmes IDs, historique CRM et preuve SIRET préservés.",
       "file": "docs/CHECKLIST.md",
       "gate": "portable"
     },

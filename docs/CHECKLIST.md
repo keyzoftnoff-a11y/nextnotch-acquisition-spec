@@ -37,9 +37,9 @@
 
 ## A — Acquisition & audit
 - [ ] A01 Registre FR public réel sur petit lot autorisé : SIREN, activité, source, date et identité exacte.
-- [ ] A02 Filtre activité/NAF, commune/rayon/département, niche/taille configurable : résultat cohérent et paramètres conservés.
+- [ ] A02 Filtre activité/NAF, commune/rayon/département, niche/taille configurable : résultat cohérent et paramètres conservés; replay same garage 45.20A (NAF 2008), dual-code, 95.31G (NAF 2025), préserver vintage et SIRET, partial/unknown si filtre non établi.
 - [ ] A03 Pagination après exclusions : remplit limite disponible, indique partiel si nécessaire.
-- [ ] A04 Import CSV et JSON répété : dédup SIREN, mêmes IDs.
+- [ ] A04 Import CSV et JSON répété ainsi que trois réponses NAF 2008/dual/2025 A02 : dédup SIREN, mêmes IDs, historique CRM et preuve SIRET préservés.
 - [ ] A05 Homonymes et multiples établissements : ne pas fusionner à tort.
 - [ ] A06 Site officiel : concordance et preuve; tiers/homonyme/inconnu explicites.
 - [ ] A07 Nom, site, contact pro, source/fraîcheur par champ; CA documenté exercice ou null.
