@@ -16,8 +16,8 @@ Livrer **NextNotch OS V2** : le cockpit local qui **relie le contexte (Brain) + 
 - **Immersion secondaire** : Brain Galaxy et Agent Floor strictement à la demande (`React.lazy`, 0 RAM/CPU en mode Focus).
 - **Faible RAM sur Mac** : mode principal en 1 onglet `localhost` / PWA (0 Electron, 0 Chromium en double à côté du navigateur et de T3 Code) + coquille optionnelle Tauri v2 (Rust / WKWebView natif).
 
-## 2. Lecture obligatoire (coordinateur uniquement)
-Le coordinateur lit tous les fichiers une fois puis ne passe à chaque agent que son contrat, ses fichiers autorisés et ses IDs de checklist (ne jamais charger `CHECKLIST-MANIFEST.json` en entier dans un prompt d'agent — le parser par script).
+## 2. Lecture obligatoire et routage des subagents
+Commencer par [START_HERE.md](START_HERE.md) qui contient la **table de routage exacte rôle → fichiers `docs/` → IDs** ainsi que la règle d'environnement (aucun second cerveau réel ni clé privée sur la machine de build : travailler sur fixtures synthétiques + contrats). Le coordinateur lit tous les fichiers une fois puis ne passe à chaque subagent **que les fichiers de sa ligne dans `START_HERE.md`** (ne jamais charger `CHECKLIST-MANIFEST.json` en entier dans un contexte d'agent — le parser par script).
 - [CONTEXTE](docs/CONTEXT.md) · [AUDIT V1](docs/V1-DEFECTS.md) · [MISSION](docs/MISSION.md) · [ARCHITECTURE](docs/ARCHITECTURE.md)
 - [BRIDGE BRAIN/T3](docs/BRAIN-T3.md) · [PROVIDERS](docs/PROVIDERS.md) · [SOURCES](docs/SOURCES.md)
 - [DESIGN & ERGONOMIE](docs/DESIGN.md) · [AGENT-OFFICE](docs/AGENT-OFFICE.md)

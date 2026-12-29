@@ -4,7 +4,7 @@ Cahier des charges public autonome pour la communauté de Nicola Trying. Ce dép
 ## Résultat attendu
 Un cockpit local de vente, de contenu et d'opérations, **beau, rapide et faible en RAM** (mode 1 onglet `localhost`/PWA par défaut + coquille Tauri v2 Rust optionnelle, jamais Electron), qui relie le **contexte (Brain)**, toute la **data métier** et **l'exécution des agents (T3/ORCH)**. L'utilisateur passe de la recherche de vrais prospects à l'appel, au suivi, au contenu et à la livraison/Preview Studio sans friction ni jonglage entre 10 outils. Pas de serveur cloud obligatoire, pas de faux KPI, pas de LLM pour calculer des chiffres.
 
-Commence par [AGENTS.md](AGENTS.md) (mode **100 % autonome, 5 vagues auto-enchaînées, zéro blocage humain**), puis les documents indexés — en particulier [AUDIT V1](docs/V1-DEFECTS.md), [DESIGN & DA](docs/DESIGN.md), [CHECKLIST](docs/CHECKLIST.md) et [ACCEPTANCE](docs/ACCEPTANCE.md). Ne publier aucune donnée privée.
+Commence par [START_HERE.md](START_HERE.md) puis [AGENTS.md](AGENTS.md) (mode **100 % autonome, 5 vagues auto-enchaînées, table de routage subagents, zéro blocage humain**), puis les documents indexés — en particulier [AUDIT V1](docs/V1-DEFECTS.md), [DESIGN & DA](docs/DESIGN.md), [CHECKLIST](docs/CHECKLIST.md) et [ACCEPTANCE](docs/ACCEPTANCE.md). Ne publier aucune donnée privée.
 
 Aucun engagement de licence concernant un logiciel futur ne résulte de ces documents ; les licences des sources tierces s'appliquent.
 
