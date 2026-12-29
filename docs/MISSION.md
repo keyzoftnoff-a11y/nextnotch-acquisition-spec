@@ -27,3 +27,6 @@ Temps entre « je veux prospecter » et « j'ai passé mon premier vrai appel »
 
 ## Priorité et anti-scope-creep
 Ne pas reconstruire un SaaS complet façon HubSpot, un crawler universel ou Treg. Le cockpit doit déjà permettre 4 appels et 4 suivis fictifs sans effort superflu. Priorité P0: file quotidienne + découverte/import + preuves + script/appel manuel + statut + export. P1: CRM complet, studio organique, intégrations fournisseurs, T3 et Obsidian — doivent être livrés dans le même OS, pas seulement promis. Découpe l'implémentation en lots vérifiables, mais aucun de ces piliers n'est facultatif au livrable final. Le contenu ne bloque jamais la prospection.
+
+## Agent Office — vue d'activité (intégration de projet open source)
+Une vue optionnelle de l'activité réelle des agents (« Agent Office »), qui présente un bureau 3D ludique et interactif : équipes, tâches, agents en cours, attente d'autorisation, erreurs/fin, relation parent-enfant. Le mode démo est identifié comme tel. Ce n'est pas le moteur d'orchestration et ne remplace ni T3, ni la file d'actions ni les preuves. Réutiliser un projet 3D existant, sans recoder cette scène. Voir [AGENT-OFFICE.md](AGENT-OFFICE.md).
