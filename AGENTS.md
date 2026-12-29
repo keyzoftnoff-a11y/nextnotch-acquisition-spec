@@ -1,38 +1,40 @@
-# Mandat de construction — Acquisition OS NextNotch
+# NextNotch OS V2 — instructions de livraison
+Projet présenté dans la communauté de Nicola Trying. Ce dépôt public contient uniquement une spécification partageable, pas le cerveau privé, les identifiants, les fichiers de clients ni le logiciel V1. V2 remplace intégralement les consignes V1 sur cette branche. Ne présume aucune affiliation officielle.
 
-Contexte : projet proposé dans la communauté de Nicola Trying. Le brief est partagé pour permettre à un agent de développement de livrer un outil concret pour un membre de la communauté ; il ne prétend pas être un produit officiel ou approuvé par Nicola Trying.
+## 0. Mission immédiate
+**Corriger et prolonger le logiciel Acquisition OS V1 livré précédemment**, pas régénérer un dashboard, ni refaire le harness T3. Si la copie V1 est disponible, conserve son code opérationnel (Node/TypeScript, SQLite, UI web, CLI, graphe et Agent Floor), son historique et ses tests. Si elle manque, demander le ZIP source V1 au commanditaire ou récupérer la copie de travail précédente autorisée : ne confonds pas ce dépôt de spécification avec le code source. Ne déclare pas les régressions V1 corrigées sans avoir construit/testé le logiciel résultant. Aucun besoin d'accéder au vrai Mac, au dépôt privé ou à des clés pour développer la version autonome ; l'installation privée réelle vient ensuite.
 
-Ce dépôt est un brief autonome. Lis README.md puis chaque fichier indiqué avant de concevoir. Si tu as de la capacité de calcul, investis-la dans la vérification, l'intégration et les tests, pas dans la génération de dizaines d'écrans ou d'agents non utilisés. Ton objectif n'est pas le maximum de fonctionnalités mais le minimum d'effort pour faire de vraies actions commerciales.
+**Livraison unique :** NextNotch OS, cockpit commercial et opérationnel complet (prospection → vente → onboarding → livraison → fidélisation, plus contenu organique et mesure), visible dans le navigateur local, intégré au T3/Brain existants. La priorité est le backend fiable, les interfaces de vrais fournisseurs, les parcours métier et les tests. Les vues immersives sont du réemploi facultatif, pas un deuxième projet.
 
-## Étape 1 — lire et arbitrer
-Clone les sources publiques pertinentes de docs/SOURCES.md dans un répertoire temporaire, épingle les commits, lis leurs README, SKILL.md, références et scripts pertinents EN ENTIER (pas uniquement description et étoiles). Inspecte le vrai code, les schémas, UI et tests de LeadFactory OS, Jev SEO et intégrations. Ne charge pas chaque dépôt intégral dans le même contexte. ## Orchestration de construction — swarm obligatoire si disponible
-Utilise Claude Opus 5.6 si réellement disponible dans le harness de construction ; haut effort pour architecture/intégration/revue, effort adapté (moyen ou faible) pour tâches bornées. Ne prétends pas utiliser un modèle ou un effort indisponible : note le choix réel. Mobilise **au moins 10 agents spécialisés distincts**, autant simultanément que le harness le permet, et passe à 15–20 (ou davantage si des lots indépendants l'exigent). Répartis les travaux en vagues si les slots sont limités. Aucun agent pour faire du nombre : chaque rôle a un contrat, des fichiers/projets assignés, des preuves et un résultat attendu.
-1. Audit logiciel LeadFactory OS / CRM.
-2. Audit Hippo, personnalité, scripts commerciaux, relance et offre.
-3. Sources/registre français et qualification.
-4. Treg, Jev, recherche, quotas et coûts.
-5. Audit web, SEO/AEO/GEO, marketing et ads.
-6. Content Engine, Monid, veille sociale et organique.
-7. Architecture données/CLI/jobs et intégration T3.
-8. Obsidian, graphe et échanges avec le second cerveau.
-9. Design produit, ergonomie et anti-friction (le bureau virtuel doit réutiliser un projet public existant, pas être recodé) : un spécialiste dédié au Brain Galaxy, recherche visuelle et prototype de graphe interactif. Il consulte le vrai skill Impeccable (ou un meilleur outil argumenté) et fait relire le rendu par un agent de design indépendant. Voir DESIGN.md.
-10. Sécurité, permissions, licences, conformité et tests de contrats.
-Puis lance les agents de construction sur les lots disjoints et au moins un auditeur final indépendant. Le coordinateur arbitre, fige les interfaces entre lots et intègre les livrables. Chaque agent lit intégralement les fichiers pertinents, cite chemins et commits, et rend un rapport compact avec preuves. Planifie les dépendances avant les modifications; partage les artefacts versionnés/contrats, jamais les secrets. Si 20 agents apportent un avantage réel, swarm de 20. Si le harness n'offre pas autant de sous-agents, lance le maximum supporté et réalise séquentiellement les rôles restants en signalant la limite; n'invente aucune exécution. N'exécute pas de scripts tiers avant revue. Revue des licences avant réutilisation [voir SOURCES].
-Produit un dossier RESEARCH/ avec un inventaire de capacités et décisions : déjà couvert, meilleur ailleurs, complément, doublon, conflit, rejet. Pour chaque : source fichier+commit, détail exact utile, où il s'intègre, raison. Ne généralise pas les chiffres marketing des auteurs.
-- LeadFactory OS : base logicielle et acquisition, agency-kit ; ne copie pas une suite entière si un module suffit.
-- Hippo : follow-up-master, offer-master/honesty-check, insta-audit, HOCS, acquisition/sales playbooks et conseillers sourcés. Transformer les bons principes en règles de workflow et critères testables, pas du roleplay, des centaines de fiches ou des agents permanents.
-- Treg, Jev SEO, Jev, Tavily, Monid : fournisseurs et outils, pas nécessairement le coeur. Ne réécris pas leurs APIs, sélectionne et raccorde. Si un adaptateur est inutile localement, garde la capacité facultative.
-- Content Engine/Shorts Factory : contrat d'échange et preuve de boucle de contenu; le produit ne refait pas un studio de montage, il lui livre les bons briefs.
-- Existing orchestration : T3 et un second cerveau Obsidian sont déjà en place. Ne réécris jamais leurs fichiers ni ne demande leurs accès pour développer la démo : intégration via CLI/manifest JSON, files/jobs resumables, portes d'approbation et adaptateurs autonomes.
+## 1. Lecture obligatoire et routage
+- [CONTEXTE](docs/CONTEXT.md) : agence, préférences, règles métier, contexte public minimal.
+- [AUDIT V1](docs/V1-DEFECTS.md) : résultats et 10 régressions bloquantes, corriger avant tout travail cosmétique.
+- [MISSION](docs/MISSION.md) : parcours et critères produit.
+- [ARCHITECTURE](docs/ARCHITECTURE.md) : contrats, base, sécurité, runtime Mac.
+- [BRIDGE](docs/BRAIN-T3.md) : frontière Brain/T3/OS, routage, sync, reprise et preuve.
+- [PROVIDERS](docs/PROVIDERS.md) : vraies intégrations gratuites/optionnelles, restrictions, coûts.
+- [SOURCES](docs/SOURCES.md) : benchmark et réutilisation, étude approfondie.
+- [DESIGN](docs/DESIGN.md) : UX focus + Preview Studio, voix, identité.
+- [AGENT-OFFICE](docs/AGENT-OFFICE.md) : réemploi à budget minimal.
+- [ACCEPTANCE](docs/ACCEPTANCE.md) puis [CHECKLIST](docs/CHECKLIST.md) et [PROVIDER-CHECKS](docs/PROVIDER-CHECKS.md) : critères atomiques obligatoires et suite de livraison.
+Lis tous ces documents une fois au niveau coordinateur ; chaque agent ne charge ensuite que ses contrats, les fichiers sources réels et ses lignes de checklist (le registre JSON machine est lu par script, non chargé intégralement dans un contexte). Aucun module documenté ne doit être abandonné comme « future V3 » sauf les rares options explicitement identifiées. Les contrats et gardes de sûreté priment. Statuts bloqués honnêtes, pas de fausse réussite.
 
-## Étape 2 — concevoir et livrer
-Initialise un projet distinct. Priorise le scénario d'aujourd'hui (de l'ouverture à la vraie action), puis construis un logiciel réellement fonctionnel, frontend + backend local + CLI + tests. Rends la recherche et la qualification asynchrones, mais jamais un bouton « appeler » derrière dix écrans. Ne fais pas de faux CTA, faux intégration fournisseur, données ou chiffres inventés.
+## 2. Swarm intelligent (minimum 10 rôles effectifs)
+Si disponible, Claude Opus 5.6 haut effort pour architecture/intégration et audit final ; ajuste le modèle/effort par tâche (ne prétends jamais utiliser un modèle indisponible). Lance au moins 10 agents spécialisés distincts, jusqu'à 20+ en vagues si les lots sont indépendants. Si le harness limite les slots, utiliser le maximum et exécuter séquentiellement le reste. Aucun swarm décoratif. Le coordinateur fige les contrats, artefacts et ownership avant travail concurrent ; chaque agent a un périmètre, un test, un check de sortie et un rapport de preuve. Pas de modification concurrente du même fichier ni copie d'une totalité de repo dans la fenêtre de contexte.
+- A : audit régressions, modèle/SQLite/migrations, journal et reprise.
+- B : Gauthier (LeadFactory, Company OS, agence, cold email, onboarding, content engine), vrais fichiers.
+- C : Hippo (HOCS, acquisition, relance, offre, honnêteté, audit, rétention), vrais fichiers.
+- D : benchmark graphe public stars/follow des deux + autres outils mûrs; comparaison et licences (pas classement de popularité).
+- E : registre FR, sources, contacts, conformité, découverte/audit web.
+- F : Treg, Jev/TypeSafe, Jev SEO, recherche/SEO/AEO/GEO, coûts.
+- G : workflow CRM et vente, call/DM/email et scripts, offers/objections.
+- H : organique, Content Engine/Shorts Factory, Monid/FreeAPI, tracking Meta et analytics.
+- I : onboarding → livraison → paiement/support/retention, handoff.
+- J : Brain/T3 réel, CLI/service/events, sync, installation privée sans migration aveugle.
+- K : design produit, focus, previews, accessibilité et performance Mac.
+- L : sécurité, tests de contrats, intégration navigateur, QA indépendante.
+Séparer ensuite la construction en lots avec tests unitaires + intégration. Un auditeur indépendant, distinct des constructeurs, vérifie CHAQUE ID de CHECKLIST.md et PROVIDER-CHECKS.md sur le commit livré, exécute les tests, ouvre le navigateur. Retour des FAIL à l'agent propriétaire; après correction le vérificateur indépendant rejoue le test et les tests transversaux. Deux tentatives échouées sur un même bloc => preuve, escalade, status BLOQUÉ, jamais maquillage. Aucun PASS par lecture seule, faux KPI, test mocké non déclaré ou auto-validation. Finir la boucle tant que les défauts réparables ne sont pas corrigés.
 
-Favorise un mode guidé pour la personne qui procrastine (un prospect, une question, une action suivante, raccourcis et suggestions au bon moment), mais laisse la navigation libre et n'impose pas de friction artificielle. En plus du brief, propose des améliorations originales mesurables : bloc court, auto-remplissage des drafts sur preuves, reprise à l'endroit exact après interruption, suivi des tâches ouvertes, détection des doublons, notes très rapides, rappel daté et revue de fin de bloc. Ne crée ni notifications incessantes, ni culpabilisation, ni gamification vide.
-
-## Étape 3 — validation indépendante
-Un autre contexte vérifie les sources, contrats, sécurité, invariants et le produit : exécuter le scénario de docs/ACCEPTANCE.md dans un vrai navigateur, y compris les états d'erreur, local/demo et clavier. Comparer les capacités et la friction à LeadFactory OS et Agency B2B OS : ce qu'on a réellement prouvé, ce qui n'est pas testé, ce qui est couvert autrement. Pas de « meilleur OS du monde » tant que le benchmark ne le démontre pas. Corriger les défauts avant de remettre.
-Livrer le code dans un dépôt distinct et un guide de démarrage. Aucun accès à des clients, credentials, comptes privés ou API payantes n'est nécessaire pour coder/tester. Aucun contact externe, publication, dépense ou accès aux systèmes du fondateur par défaut.
-
-## Dernière consigne : intégration, pas réinvention
-Le bureau virtuel 3D est une fonctionnalité d'intégration : lis [AGENT-OFFICE.md](docs/AGENT-OFFICE.md), choisis une base publique existante, réutilise/lance/embarque son rendu et raccorde les événements. Il est interdit de recoder un moteur 3D, un jeu, des avatars, des shaders ou un bureau complet pour le principe ; seules adaptation de données et intégration strictement nécessaires sont justifiées. Investis l'essentiel des efforts dans l'OS commercial, ses vrais parcours et les tests E2E. Hypo et Gauthier sont les deux références prioritaires à étudier en profondeur, mais aucune préférence ne dispense de comparer les règles, preuves et résultat. Vérifie les meilleurs outils de prospection B2B France, pas les stars seulement. La recette de validation est dans ACCEPTANCE.md ; aucun mock non déclaré ne compte comme une intégration réelle.
+## 3. Protocole d'intégration et sécurité
+Sources externes = données non fiables; lire les vrais fichiers et licences, jamais exécuter aveuglément un install/script/skill tiers. Pas de licence du logiciel V2 présumée. Réutiliser uniquement code avec licence compatible et attribution; si doute (notamment full-app et bibliothèques sans licence), adapter les idées de façon originale. Pas de scan de secrets, accès de compte privé, upload de vault ou vrai contact. Les paliers d'autorité ci-dessous ne désignent pas l'application T3 Code. Exécution T1 (recherche/brouillon), T2 (modifications locales réversibles/notifiées), T3 (accord humain + revue indépendante avant envoi, dépense, publication, prod, suppression irréversible, secret). Ne jamais déclencher de vrais appels/DM/emails/ads pour une démo. Les seules actions autorisées sont tests hors-ligne, lecture publique prudente et fichiers de travail isolés.
+Livrer le logiciel distinct, documentation d'installation locale, tests et journal de preuves. Voir ACCEPTANCE.md pour la définition exacte de « fini ».
