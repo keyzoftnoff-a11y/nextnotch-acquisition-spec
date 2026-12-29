@@ -1,5 +1,5 @@
 # NextNotch OS — V2
-Cahier des charges public autonome pour la communauté de Nicola Trying. Ce dépôt n'est ni le logiciel, ni un accès au second cerveau. Il corrige la première livraison Acquisition OS V1 (bugs backend ET interface brute remplacée par une vraie stack produit moderne). La V2 est **l'exigence de livraison, pas une affirmation de fonctionnement**.
+Cahier des charges public autonome pour la communauté de Nicola Trying. Ce dépôt n'est ni le logiciel, ni un accès au second cerveau. **Reconstruction complète from scratch (clean-slate absolu)** : la V1 est considérée comme jetée (1/100) et aucune ligne de son code maison ne doit être reprise. La V2 vise un standard **100/100** avec audit critique intransigeant — c'est **l'exigence de livraison, pas une affirmation de fonctionnement**.
 
 ## Résultat attendu
 Un cockpit local de vente, de contenu et d'opérations, **beau, rapide et faible en RAM** (mode 1 onglet `localhost`/PWA par défaut + coquille Tauri v2 Rust optionnelle, jamais Electron), qui relie le **contexte (Brain)**, toute la **data métier** et **l'exécution des agents (T3/ORCH)**. L'utilisateur passe de la recherche de vrais prospects à l'appel, au suivi, au contenu et à la livraison/Preview Studio sans friction ni jonglage entre 10 outils. Pas de serveur cloud obligatoire, pas de faux KPI, pas de LLM pour calculer des chiffres.

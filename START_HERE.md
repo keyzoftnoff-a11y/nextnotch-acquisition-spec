@@ -1,6 +1,11 @@
 # START HERE — Point d'entrée unique (Orchestrateur & Subagents)
 
 ## 0. Règles critiques de l'environnement de build (LIRE EN PREMIER)
+0. **CLEAN-SLATE ABSOLU & STANDARD 100/100 (INTRANSIGEANT — ZERO COMPROMIS)** :
+   - **La V1 d'Acquisition OS vaut 1/100 : elle est considérée comme JETÉE À LA POUBELLE.**
+   - **Interdiction absolue** de lire, copier, réparer, patcher, migrer ou t'inspirer du code V1 (`src/`, `ui/`, CSS, schéma, tests V1), même si un dossier `acquisition-os/` ou un ZIP V1 existe sur la machine. **Tu recodes 100 % du produit de zéro** dans un dossier neuf et propre. (Seules exceptions : les librairies/moteurs open source tiers explicitement listés dans `docs/SOURCES.md` : `Agent Floor` MIT, `3d-force-graph` MIT, `gquthier`, `hippovlt`, `treg`, `monid`, `freeapi`, `jev-seo`.)
+   - `docs/V1-DEFECTS.md` n'est PAS du code à réparer : c'est une **liste noire d'anti-patterns interdits** à rendre impossibles dès l'architecture et à verrouiller par une suite de tests de non-régression écrite from scratch.
+   - **Posture critique et brutale (objectif 100/100)** : zéro complaisance, zéro « ça suffira », zéro demi-feature, zéro bouton factice, zéro UI générique « AI slop ». Avant chaque vague, attaque ton propre plan (les 5 failles probables). En Vague 4, l'auditeur indépendant note chaque axe sur **100** sans pitié : **tout axe sous 90/100 ou tout défaut fonctionnel/UX majeur est REJETÉ et refait proprement** (pas maquillé).
 1. **Second cerveau & environnement** : le vrai vault privé et les clés de Monsef ne sont PAS sur cette machine. Si un second cerveau compatible existe déjà localement et est explicitement autorisé, s'y adapter en lecture seule sans jamais le modifier ; sinon, ne jamais chercher de chemins privés et ne jamais bloquer : travailler sur **fixtures synthétiques réalistes + contrats stricts** et marquer les branchements privés `NON VÉRIFIÉ (à activer sur le Mac cible)` dans `RELEASE/ETAT.md`.
 2. **Mode 100 % autonome (zéro question humaine)** : ne jamais s'arrêter pour demander validation, poser une question ou attendre « continue ». Enchaîner les 5 vagues automatiquement jusqu'à la livraison finale.
 3. **Priorité absolue au parcours commercial qui fait entrer de l'argent** :
@@ -20,7 +25,7 @@ Chaque subagent ne lit que `STATE/INDEX.md` + `STATE/CONTRACTS.md` + les fichier
 ## 1. Ordre de lecture pour l'orchestrateur (et lui seul)
 1. Ce fichier (`START_HERE.md`)
 2. [AGENTS.md](AGENTS.md) — plan des 5 vagues auto-enchaînées et des 14 rôles équilibrés
-3. [docs/V1-DEFECTS.md](docs/V1-DEFECTS.md) — les 10 régressions V1 à reproduire puis corriger
+3. [docs/V1-DEFECTS.md](docs/V1-DEFECTS.md) — liste noire des 10 anti-patterns V1 (1/100, interdits en V2 — ne jamais reprendre le code V1)
 4. [docs/MISSION.md](docs/MISSION.md) + [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — parcours produit & socle faible RAM
 5. [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) — définition exacte de « fini » (`PORTABLE-READY` vs `COMMISSIONED-MAC`)
 

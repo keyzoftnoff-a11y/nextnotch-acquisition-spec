@@ -65,7 +65,7 @@
     },
     {
       "id": "F01",
-      "assertion": "Les 15 tests d'origine sont conservés/rejoués et passent (ou équivalent démontré si migration).",
+      "assertion": "Suite de tests socle V2 écrite from scratch (couvrant toutes les capacités de base sans réutiliser le code V1) passe à 100 %.",
       "file": "docs/CHECKLIST.md",
       "gate": "portable"
     },

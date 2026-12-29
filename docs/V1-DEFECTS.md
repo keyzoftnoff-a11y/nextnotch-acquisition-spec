@@ -1,8 +1,8 @@
-# Audit de la V1 — base de réparation (29/12/2026)
-Observations sur le ZIP V1 « Acquisition-OS-apercu.zip ». 193 entrées, Node 24, TypeScript + SQLite + HTML/JS, sans runtime dependency ni Electron. Les 15 tests originaux passaient; serveur et assets Agent Floor répondaient HTTP 200; démo 12 entreprises fictives, bloc de suivi, export et graphe opérationnels. Ce n'est pas zéro : conserve et étends. Test de registre officiel FR a trouvé trois SIREN, aucun contact sur cet échantillon. Visuel navigateur non vérifié (Playwright présent, téléchargement navigateur bloqué). Aucune garantie de tracking, vitesse UI ou branchement live.
- 
-## 10 régressions constatées (indépendantes, échecs V1)
-Écrire pour chacune un test reproductible, vérifier sur V1 si accessible, corriger puis tester V2. Ne supprimer aucun test original pour obtenir du vert. Noms des fichiers indicatifs du ZIP d'origine, retrouver l'équivalent si changé.
+# Post-mortem V1 (1/100 — JETÉE) : liste noire d'anti-patterns interdits
+**INTERDICTION ABSOLUE DE REPRENDRE LE CODE V1.** La V1 (« Acquisition-OS-apercu.zip ») est notée **1/100** et jetée intégralement (backend, UI brute, architecture, tests). **Tout est recodé à 100 % de zéro en V2.** Ce document n'est PAS une base à patcher : c'est la **liste noire des défauts et raccourcis V1** que la V2 doit rendre impossibles dès la conception et verrouiller par des tests de non-régression écrits from scratch. (Seule la lib open source MIT `Agent Floor` est réutilisable en tant que dépendance tierce dans Immersion.)
+
+## 10 anti-patterns V1 interdits (à verrouiller par tests neufs from scratch)
+Écrire pour chacun un test automatisé indépendant sur la V2 neuve afin de prouver qu'aucun de ces bugs ne peut exister. Les noms de fichiers ci-dessous sont uniquement indicatifs de ce qui avait cassé en V1.
 - R01 `exchange.ts` : restaurer un ancien backup après suppression/opposition ressuscite le lead. Test : sauvegarde → suppression/opt-out → restore → aucune réapparition comme contactable. Tombstone durable et contrôle post-restore.
 - R02 `queue.ts` : numéro non sourcé gagne +25 comme contact publié. Test : contact sans URL/provenance/état vérifiable ne reçoit aucun score contactable.
 - R03 `queue.ts` : relance due contourne review_flag. Test : rejet/opposition/inconnu/review restent hors file même en retard.

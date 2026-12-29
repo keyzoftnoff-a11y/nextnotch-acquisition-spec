@@ -18,7 +18,7 @@ Gates par défaut `portable`. Exceptions :
 - [ ] R10 --confirmed false ou absent : aucun appel confirmé enregistré.
 
 ## F — Fondation / fiabilité
-- [ ] F01 Les 15 tests d'origine sont conservés/rejoués et passent (ou équivalent démontré si migration).
+- [ ] F01 Suite de tests socle V2 écrite from scratch (couvrant toutes les capacités de base sans réutiliser le code V1) passe à 100 %.
 - [ ] F02 Installation vierge sans clé ni réseau après deps disponibles : init demo + serve + CLI démarrent.
 - [ ] F03 Migration d'une base V1 fixture vers schema V2 conserve historique/IDs; rollback/backups contrôlés.
 - [ ] F04 UI et CLI lisent/écrivent la même couche métier (même receipt après action).
