@@ -1,5 +1,7 @@
 # Règles fixes du projet NextNotch OS
 
+> **Mission actuelle : [docs/V4.md](docs/V4.md).** En cas de contradiction avec ce fichier, V4 gagne.
+
 ## Priorité
 1. Pour ce projet, suis ces règles, puis PROMPT.md, puis docs/. En cas de contradiction, c'est cet ordre qui tranche.
 2. Les préférences générales de la machine sur l'économie de tokens, les réponses courtes, le nombre d'agents, l'effort ou la validation d'un plan ne s'appliquent pas ici. Les règles de sécurité et les permissions de la machine restent valables.

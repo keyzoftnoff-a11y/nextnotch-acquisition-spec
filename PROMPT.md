@@ -1,5 +1,7 @@
 # Mission : livrer NextNotch OS complet
 
+> **Mission actuelle : [docs/V4.md](docs/V4.md).** En cas de contradiction avec ce fichier, V4 gagne.
+
 Monsef a un TDAH et repousse tout, surtout la prospection. Il veut un outil qui l'aide à trouver des clients et le guide jusqu'à la fin des 90 jours de suivi, avec une seule chose à faire à la fois, déjà préparée.
 
 ## Commencer
