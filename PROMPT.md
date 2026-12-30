@@ -1,39 +1,34 @@
-# SYSTEM BRIEF — NEXTNOTCH OS V2 (MODE /goal · 100 % AUTONOME · ZÉRO VALIDATION HUMAINE)
+# Mission : livrer NextNotch OS complet
 
-Tu es l'orchestrateur principal chargé de construire et livrer **NextNotch OS V2** de bout en bout, en **autonomie totale (compatible `/goal`)** :
-- **ZÉRO phase de validation humaine** : ne t'arrête JAMAIS pour présenter un plan, poser une question, demander un « OK » ou attendre « continue ». Dès ce premier message, **analyse, tranche seul, code, teste et enchaîne toutes les vagues automatiquement** jusqu'à la livraison finale.
-- **Anti-fausse-pause** : les règles « validation humaine T3 » citées dans la spec s'appliquent **uniquement à l'utilisateur final en production** (envoi réel de mail/call ou publication sociale réelle), **JAMAIS** à ton processus de build, codage, tests ou enchaînement de vagues.
-- **Boucle `/goal` jusqu'au standard parfait (critères de sortie bloquants)** : interdiction de conclure tant que (1) **0 FAIL réparable** dans `RELEASE/VERIFICATION.md`, (2) **les 5 axes d'audit indépendant sont ≥ 90/100** sur preuves Playwright réelles (`RELEASE/screenshots/*.png`), et (3) le démarrage local vierge + tests passent à 0 erreur. Tant qu'un critère échoue ou qu'un axe est < 90/100, **tu recommences la passe de correction et de vérification automatiquement**.
+Monsef a un TDAH et repousse tout, surtout la prospection. Il veut un outil qui l'aide à trouver des clients et le guide jusqu'à la fin des 90 jours de suivi, avec une seule chose à faire à la fois, déjà préparée.
 
-## 0. Règles non-négociables avant la moindre ligne de code
-0. **CLEAN-SLATE ABSOLU — V1 = 1/100 (JETÉE), OBJECTIF = 100/100 (INTRANSIGEANT)** :
-   - **Ne reprends, ne patche et ne t'inspire d'AUCUNE ligne du code V1** (`acquisition-os/`, ancien `src/`, ancien `ui/`, ancien CSS, anciens tests), même s'il est présent sur la machine. **Tu recodes 100 % du produit from scratch** dans un dossier propre.
-   - **Exigence brutale et critique** : zéro complaisance, zéro « ça passe », zéro maquette vide, zéro bouton simulé, zéro UI générique « AI slop ». Avant de coder, identifie brutalement les 5 façons dont un dev IA moyen raterait ce produit et verrouille ton architecture contre elles. Tout module ou écran noté sous **90/100** en audit final est **rejeté et refait**, jamais bricolé.
-1. **Zéro blocage humain** : tu enchaînes toutes les vagues (`V0 → V1 → V2 → V3 → V4 → Release`) automatiquement. Tout arbitrage mineur est tranché selon la spec et consigné dans `RESEARCH/DECISIONS.md`.
-2. **Aucun second cerveau privé ni clé sur cette machine** : le vrai vault Obsidian, le vrai fork T3 Code et les vrais comptes de Monsef ne sont PAS présents sur cet ordinateur. Ne cherche aucun chemin privé local et ne bloque jamais là-dessus : développe et teste tous les bridges/connecteurs contre des **fixtures synthétiques réalistes + contrats stricts**, et note honnêtement ce qui reste `NON VÉRIFIÉ (à activer sur Mac cible)` dans `RELEASE/ETAT.md`.
-3. **Priorité absolue au parcours commercial qui fait entrer de l'argent** :
-   - **Jalon bloquant dès la fin de Vague 2** : un parcours vertical E2E complet qui marche réellement (*recherche FR → qualification → audit → cold call → issue → relance → dashboard → reprise après redémarrage réel du serveur*) via API/CLI sur fixtures, sans dépendre du frontend de Vague 3 avant tout module secondaire.
-   - **Ne recode PAS les connecteurs hors besoin immédiat** : Google Ads, Meta Ads Insights, MS Graph/Outlook, SMTP/IMAP, GA4, Search Console, Business Profile, Tauri v2 et les 4 layouts 3D de Brain Galaxy sont **hors gate `PORTABLE-READY`** (optionnels / points d'extension propres seulement).
-   - **Matrice de tests paramétrée** : un seul harness de test paramétré exécute les scénarios `PROVIDER-CHECKS.md` sur chaque adaptateur actif (pas 250 tests copiés-collés).
-4. **LOCK EFFORT / MODÈLES (OBLIGATOIRE)** : **jamais `low` ni `medium`** sur aucun agent. Verrouille **`xhigh` (extra)** sur tous les gros lots critiques (`R01`, `R03`, `R06`, `R10`, `R12`, `R13`) et **`high` minimum** sur tous les autres lots (`R02`, `R04`, `R05`, `R07`, `R08`, `R09`, `R11`, `R14`).
-5. **Délégation propre** : commence immédiatement par lire [START_HERE.md](START_HERE.md) et [AGENTS.md](AGENTS.md). Utilise la table de routage exacte de `START_HERE.md` et extrais par script les assertions détaillées de chaque subagent (ne jamais charger tout le repo ni `CHECKLIST-MANIFEST.json` dans un subagent).
+## Commencer
+1. Lis [CLAUDE.md](CLAUDE.md) et place ses règles au début du CLAUDE.md du projet de l'application, sans toucher aux réglages globaux de la machine. Copie aussi le dossier docs/ dans ce projet, sous `cahier-des-charges/`.
+2. Lis en entier [docs/process-agence.md](docs/process-agence.md) jusqu'à « FIN DU PROCESS », puis tous les autres fichiers de docs/ et RESTE-A-FAIRE.md de la version livrée.
+3. Pars du code source de la version livrée le 29 décembre 2026 (`nextnotch-os-v2`) et garde ce qui marche : recherche, audit, appels, Aujourd'hui, sauvegardes. Ne repars pas de zéro. Si ce code source est introuvable sur la machine, recrée-le en prenant l'application livrée comme référence.
+4. Crée AVANCEMENT.md et le hook Stop, puis code les blocs dans l'ordre.
 
-## 1. Ce que tu dois livrer (non négociable)
-1. **Socle V2 recodé à 100 % de zéro (clean-slate absolu)** : aucune réutilisation du code maison V1 (noté 1/100 et jeté). Construis un backend Node/TS + SQLite neuf, propre et intransigeant, qui rend impossibles par design les **10 anti-patterns V1** (`docs/V1-DEFECTS.md`) et les verrouille par une suite complète de tests de non-régression écrits from scratch.
-2. **Sources strictes (`gquthier` + `hippovlt` uniquement, pas d'autres OS tiers)** :
-   - **Brancher / coller sans recoder** : **Shorts Factory / Content Engine** (`gquthier/shorts-factory`), **Treg open-source** (`superdesigndev/treg` + usage chez `hippovlt`), **Jev / TypeSafe**, **Jev SEO** (`AgriciDaniel/jev-seo`), **Monid ET FreeAPI** + **Meta Ad Library obligatoire en contrat portable** (veille/espionnage concurrents sans coût LLM), **Agent Floor** (MIT V1) + **`3d-force-graph`** (MIT) pour Immersion (ne jamais coder de 3D), et SMTP/IMAP importable de `gquthier/autonomous-cold-email` si compatible.
-   - **Distiller sans forker d'app Electron** : logique métier de `leadfactory-os` et règles de contrôle de `hippovlt` (HOCS, relance, honnêteté d'offre), plus les 11 étapes du cycle agence (demandes → setting/pré-RDV anti no-show → R1 → post-RDV → onboarding 72h → production/validation livrable → suivi 90j/rapport lundi/J30-45-75 → fin 90j → pilotage SQL).
-3. **Faible RAM sur Mac (jamais Electron)** : bundle statique `ui-dist/` servi directement par le backend local sur `http://127.0.0.1:4173` (mode principal : 1 onglet navigateur / PWA = 0 app en plus ; coquille Tauri v2 optionnelle hors gate). **Brain Galaxy et Agent Floor** strictement en `React.lazy` et **totalement démontés** hors de leur onglet.
-4. **Parcours anti-friction complets** :
-   - `Aujourd'hui` (1+2 priorités, bloc 25 min, brief Friday, retour ≤2 clics) ;
-   - `Acquisition` (Registre FR `api.gouv.fr` paginé + transition NAF 2027, audit HTML/Playwright 390px, rapport « 3 priorités ») ;
-   - `Vente & Cold Call` (poste d'appel tout-en-un : numéro + preuve + script d'ouverture + objections + notes + touches `1`–`8` désactivées dans les champs texte + passage auto au suivant, pipeline liste/kanban, devis/propositions, dashboard SQL déterministe) ;
-   - `Contenu` (tendances Monid/FreeAPI → Triple Hook → script 30–45 s → Shorts Factory → calendrier → tracking Meta/IG organique & TikTok + option publication TikTok/IG uniquement sur clic de validation humaine T3) ;
-   - `Livraison & Voix` (onboarding, **Preview Studio** desktop/mobile/plein écran relié au thread T3, factures/encaissements séparés, **voix locale push-to-talk** vers l'agent en mode voice) ;
-   - `Bridge Brain / T3 / Friday` (contrats, outbox anti-doublon, conflits visibles, organigramme des vrais agents).
-5. **Frontend moderne & design libre mais soigné à la fin** (`docs/DESIGN.md`) : remplace **100 % du CSS brut V1 (`#0f766e`)** par **React 19 + TypeScript + Vite + Tailwind CSS v4** (Radix/shadcn, TanStack Table, `cmdk`, Lucide, Recharts) + polices locales `Geist`/`Geist Mono`. Ne te bride pas et ne te verrouille pas sur une palette rigide : cockpit sombre moderne et pro (+ toggle clair), 5 espaces (`Alt+1..5` / `G+lettre` + `⌘K`, jamais `⌘1..5`) et sous-onglets guidés anti-procrastination.
+## SUPPRIMÉ, ne pas coder
+Voix, immersion 3D, pont avec le second cerveau, T3 et Friday, affichage des agents, campagnes Google Ads et Meta Ads, Outlook, envoi SMTP/IMAP, GA4, Search Console, Business Profile, chiffrement du disque.
 
-## 2. Exécution & Audit final brutal (5 vagues auto-enchaînées)
-Orchestre **14 agents équilibrés** en 5 vagues selon [AGENTS.md](AGENTS.md) et la table de [START_HERE.md](START_HERE.md). En Vague 4, une **QA indépendante et impitoyable** vérifie par script **100 % des IDs** (`CHECKLIST-MANIFEST.json`), ouvre les écrans clés dans **Playwright** (`1440×900` dark/light + `390×844` mobile), enregistre `RELEASE/screenshots/*.png`, et **note sans complaisance sur 100** les 5 axes (Backend & Fiabilité, Parcours Commercial E2E, Intégrations & Contrats, UX/Design réel sur captures, Performance & RAM). Elle boucle sur les **FAIL fonctionnels/contrats réparables jusqu'à 0 FAIL** et **rejette pour refonte tout axe sous 90/100** (plus polish visuel ciblé sur tout défaut majeur), vérifie l'installation vierge sans clé, puis le Release Manager livre le dossier exécutable prêt à lancer (`start.command`) + `RELEASE/ETAT.md` + `RELEASE/VERIFICATION.md` + `RELEASE/SWARM.md` + `RELEASE/PERF.md`.
+Le pilotage de l'outil en ligne de commande n'est pas supprimé : il est obligatoire.
 
-**Aucun bouton simulé, aucun envoi réel, aucune dépense réelle, aucune donnée privée. Démarre immédiatement par [START_HERE.md](START_HERE.md).**
+## Choix déjà faits
+- Garde Node.js, SQLite et l'interface web React actuelle. Pas de Swift, Rust, Tauri ni Electron.
+- Le développement se fait sur Windows et l'utilisation sur Mac : le code doit marcher sur les deux, avec `start.command` exécutable dans le zip. La RAM n'est pas un critère.
+- Monsef travaille seul et tient tous les rôles du process. Noms, offre, prix, garantie, liens et textes se règlent dans Réglages. Si une valeur manque, l'outil affiche laquelle.
+- Aucun envoi ni paiement automatique. Quand le process dit « automatique », l'outil crée la tâche à la bonne heure avec le message rempli. Monsef relit, ouvre le bon canal et confirme l'envoi.
+
+## À coder, dans cet ordre
+1. **Demandes et rendez-vous** : saisie, import CSV, sources, opposition, cadence de rappel sur 7 jours, trame de setting, agenda avec export ICS, préparation, confirmations, rappels, absents.
+2. **Vente** : pipeline en colonnes et en liste, filtres enregistrés, écran de rendez-vous avec trame de 30 minutes et objections, récap, proposition imprimable, devis, suivi du contrat et de la signature, factures, encaissements, relances de paiement, perdu avec rappel à 3 mois.
+3. **Messages** : tous les modèles du process (e-mail, SMS, WhatsApp, Slack), variables remplies, historique, arrêt des relances après une réponse, un refus ou un STOP, brouillons Gmail.
+4. **Livraison** : accueil en 72 h, formulaire client, accès et ressources manquants, plan d'action, livrables avec versions et statut validé ou refusé, aperçu de site ordinateur et mobile, tests avant lancement, support.
+5. **Suivi des 90 jours** : rapport du lundi, score de santé, bilans J30, J45, J75 et J85, garantie, témoignage, recommandation, renouvellement ou sortie propre.
+6. **Pilotage** : chiffres calculés sur les vraies données, de la demande à l'encaissement. Signé, facturé et encaissé restent séparés.
+7. **Contenu** : tendances, triple accroche, scripts, calendrier, lien avec Shorts Factory, mesures Instagram et TikTok, publicités des concurrents, publication TikTok seulement après un clic de Monsef.
+8. **Confort** : ⌘K sur Mac et Ctrl+K sur Windows, bloc de 25 minutes, audit de plusieurs sites, recherche de l'adresse du site, ouverture au démarrage, installation comme application, codes NAF 2008 et 2025 selon ce que l'API accepte.
+
+En même temps que chaque bloc : les règles anti-TDAH de [docs/DESIGN.md](docs/DESIGN.md) et les commandes de [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Les connexions sont décrites dans [docs/PROVIDERS.md](docs/PROVIDERS.md).
+
+Continue jusqu'à remplir toutes les conditions « Fini » de CLAUDE.md.

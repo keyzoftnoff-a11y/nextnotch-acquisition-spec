@@ -1,30 +1,33 @@
-# Mission produit — de la prospection au cash puis à la livraison
-North star : délai entre ouverture et première action commerciale réellement exécutée. Le produit doit réduire le temps/opérations humaines, pas maximiser le nombre d'agents, de graphs, de tokens ou de fiches. Ne confond pas leads, clients, revenu signé, MRR, facturé et encaissé. Données privées locales. Chaque fonction use du même backend que CLI/agents.
+# Ce que fait l'outil
 
-## 1 Aujourd'hui (défaut)
-- Trois priorités issues des vraies échéances/pipeline/brief nocturne, une CTA principale, action suivante pré-remplie; afficher causes et contexte, pas dix widgets. Bloc 25 min, pause/reprise, timebox ajustable, progression basée sur actions confirmées, capture rapide d'une note/résultat (cible <5 s), retour après interruption (≤2 clics), ouverture vers prochaine action (<30 s cible). Rappels datés configurables, pas de culpabilisation. Si aucune action, une suggestion concrète, pas faux chiffre. Échéance livraison critique peut passer avant acquisition. Revue fin de bloc (résultats, prochaine échéance); temps travaillé manuel/avec pause et sans surveillance invasive.
-- Brief du matin de Friday importé; signaler 48h sans action vraie, pas une « obligation » d'appeler une entreprise dont le statut est inconnu. Voix locale facultative (DESIGN). 
-## 2 Acquisition
-- Recherche par commune, code postal, rayon/département, activité/NAF, taille observée, exclusions et niche configurable; lot 8–12 (ajustable). Registre officiel, découverte site exact, candidats, homonymes, source/fraîcheur/identité, prioriser sources peu chères. Import/export CSV/JSON; pagination, sélection, dedupe SIREN, contacts pro publiés; ne pas enrichir avant contrôle de diffusion/opposition.
-- Fiche société : données officielles, coordonnées par champ, site et profils vérifiés ou inconnus, preuves datées, limites, historique. CA seulement si document public source/exercice, non disponible ≠ zéro. Score explicable avec sous-scores et confiance; pas de probabilité de closing.
-- Sélection un prospect ou lot → audit asynchrone, résumé des points forts/faiblesses observées/à vérifier, site/SEO/AEO/GEO/Google local/annonces/avis, CTA/formulaires, mobile 390px, performance, Parcours métier (RDV, devis, catalogue, stock, suivi) et signaux d'automatisation. Une absence de widget ne prouve aucun problème interne. Un audit non accessible est inconnu/bloqué, pas mauvais.
-- « Trois priorités » : preuves cliquables → question → hypothèse d'impact → offre candidate (site, logiciel, automation, agent, marketing ou système hybride) et degré d'effort. Rapport HTML/PDF imprimable, JSON pour T3. Pas de partage automatique. Option teaser/demo prévisualisé dans Preview Studio sans publication.
-## 3 Vente & CRM (couvrant les étapes 1 à 6 du cycle agence : demandes → pré-RDV → R1 → post-RDV)
-- États explicites : à qualifier, qualifié, jamais contacté (si connu), inconnu, brouillon, en attente, répondu, **pré-RDV / setting**, RDV (R1), **no-show**, proposition, négociation, gagné, perdu, opposition ; historique/raison et timestamps, next action, pipeline liste/kanban, recherche, filtres sauvegardés, contacts/tâches/RDV. Opposition/consentement, doublon, stale et review avant action ; pas de relance au refus. Avancement uniquement sur action confirmée par humain ou preuve source autorisée.
-- **Trame Setting & Checklist Pré-RDV (anti no-show)** : trame de pré-qualification rapide (8–10 min, sortie polie avec audit offert si hors cible), puis dès qu'un RDV est pris : checklist pré-RDV guidée (confirmation envoyée, audit/ressource préparatoire envoyée, rappel J-1, prêt pour R1, relance dédiée si no-show) — tout en brouillons prêts à copier/envoyer manuellement, jamais d'envoi automatique.
-- **Vue R1 (rendez-vous de vente)** : rassemble sur un écran la trame découverte, le rapport « 3 priorités » du prospect, les objections et la création de proposition.
-- Espace call : numéro pro source/validation, copier/appeler via app téléphone à action explicite (pas numérotation autonome), opener sur preuve, script naturel/découverte, objection→réponse ajustable, notes rapides, bouton issue → prochaine action. Consigner rappel/rejet/replanifier, statut d'appel confirmé; aucune fausse interaction. Campagne de calls : sélection + file + timer + relances, pas d'appel automatisé. Export script/fiche et contexte vers ORCH Acquisition.
-- Cold DM, email : sélection par preuve/canal; brouillons personnalisés, variantes, revue offre/honnêteté, séquences conditionnées à la vraie réponse, arrêt refus, limites de cadence, historique des versions. Copier/ouvrir plateforme manuellement; connecter brouillons Gmail/Graph uniquement si autorisé; SMTP/IMAP option configurée explicitement, sécurité DNS/auth et désinscription. Ne code pas de contournement de spam, faux comptes, envoi auto ou scraping de DM privés. L'utilisateur n'a pas encore d'infrastructure mail : tout doit marcher en local sans compte.
-- Propositions : scope, résultat souhaité, limites, hypothèses prix/coût/marge, options, devis/export, décision utilisateur/version approuvée, montant saisi et confirmé, calendrier et objections. Contrat réellement signé → gagné; ne déduis pas de signature du clic d'un agent. Paiement : registre montant/devis/factures/échéance/encaissement saisi ou preuve autorisée; facturé ≠ payé.
-## 4 Content Studio
-- Recherche de tendances Reddit/TikTok/YT et concurrents publics via adaptateurs autorisés; observation source/date → backlog → brief → hooks visuel/texte/parlé → script/post → production assets/montage → revue → prêt → publié (manuel confirmé) → performance → apprentissage. Cadence et calendrier. Réutiliser content engine + outils de production vidéo existants (voir SOURCES); pas recoder studio de montage. Handoff manifest, attendre reçu/job et résultat, preview média/export utilisable. Publier jamais automatiquement.
-- Analyse comptes propres Meta/Instagram, TikTok, analytics sites via OAuth lecture seule; connexion facultative avec scopes explicites et coûts. CTR, vues/impressions, reach, clics, engagement/watchtime si disponible, parts et UTM → leads/réponses/RDV explicites; distinguer public concurrent de statistiques privées de l'agence. Paid Meta/Google uniquement état, insights autorisés et suggestions; campaigns PAUSED, rien ne s'active/se coupe sans autorisation. Pas de ROAS ou attribution inféré sans conversion mesurée.
-- Learning loop : comparer hook/format/publish, coût/temps/action et résultats; proposer une correction de script/skill sourcée, faire valider, versionner, mesurer, rollback. Aucun auto-édit permanent des skills à chaque event.
-## 5 Livraison, cycle 90 jours & fidélisation (étapes 7 à 11 du cycle agence)
-- **Onboarding 72h** (déclenché sur Gagné confirmé) : jalon 72h, checklists structurées (préparation, accès par invitation, formulaire client, appel d'onboarding, plan d'action validé), objectifs/scope, devis/contrat, livrables et critères de recette, registre décisions ; pas de secrets dans dossier/Brain.
-- **Production & Validation livrable** : handoff à ORCH Design ou Livraison & Systèmes/Dev selon la mission, revue indépendante sur commit exact, **Preview Studio** local (desktop/mobile/plein écran, notes/corrections envoyées au bon thread, aucune publication), et **statut explicite de validation client du livrable** (validé / retours / en attente) + tests bout en bout avant lancement.
-- **Suivi 90 jours & Fin de cycle** : **rapport hebdomadaire du lundi** généré à partir des vraies données prêt à copier/envoyer au clic, jalons bilans **J30 / J45 / J75 / J85–90**, alerte si résultat faible, puis parcours fin de cycle (bilan final, demande témoignage/recommandation, renouvellement/continuité OU checklist de sortie propre). Facture et encaissement strictement distincts.
-- **Pilotage réel** : ratios observés en SQL (demandes → RDV → show-up → signé → encaissé, zéro chiffre inventé).
-- Contrôler tout le cycle depuis le même écran : acquisition→setting/pré-RDV→R1→proposition→gagné confirmé→onboarding 72h→production/T3/Preview→recette→suivi 90j→fin de cycle/paiement/support. E2E complet fictif, cas perdus/refus, interruptions, erreur. 
-## Modules secondaires (COLLER de l'open source, NE PAS CODER)
-Brain Galaxy (`3d-force-graph` MIT ou graphe V1 existant) et Agent Floor (MIT déjà vendored en V1) sont **uniquement collés/réutilisés en open source** dans une vue Immersion à la demande (`React.lazy`, démontés hors onglet) — **ne jamais coder de moteur 3D ni perdre de temps dessus**. Voix locale push-to-talk pour parler à son agent. Pas d'Electron, pas de cloud, pas de nouveau CEO/harness.
+NextNotch est une agence tenue par une seule personne, en France. Elle vend des sites, des logiciels métier, des automatisations, des agents IA, du SEO et des contenus à des TPE et PME de tous métiers. Les niches se règlent dans l'outil.
+
+Le but : réduire le temps entre l'ouverture de l'outil et la première action commerciale vraiment faite. [process-agence.md](process-agence.md) décrit le parcours complet ; ce fichier précise l'outil.
+
+## Aujourd'hui
+Une action principale, deux suivantes au maximum, avec la raison. Ordre du process : rendez-vous du jour, relances après rendez-vous, absents à reprogrammer, demandes froides, prospection. Une urgence client peut passer devant. Bloc de 25 minutes réglable, avec pause et reprise. Si rien n'est dû, l'outil propose une petite action concrète.
+
+## Prospects
+- Recherche par commune, code postal, rayon ou département, activité, taille et exclusions. Dédoublonnage par SIREN, sans confondre les homonymes ni les établissements. Import et export CSV et JSON.
+- Chaque information garde sa source et sa date. Le chiffre d'affaires n'apparaît que s'il vient d'un document public, avec son exercice.
+- Audit d'un site ou d'un lot : page, mobile 390 px, SEO local, visibilité dans les réponses IA, formulaires, vitesse. Un site inaccessible est « inconnu », pas mauvais. L'absence d'un outil visible ne prouve pas un problème interne.
+- Trois priorités : preuve, question à poser, hypothèse, offre possible. Rapport imprimable et JSON.
+
+## Vente
+- États : à qualifier, qualifié, à appeler, à rappeler, demande reçue, rendez-vous pris, absent, réfléchit, proposition, contrat à signer, paiement en attente, gagné, perdu, opposition. Chaque changement garde sa date et sa raison.
+- Appels : numéro, preuve, ouverture, questions, objections, notes et résultat sur un écran, puis prospect suivant.
+- Rendez-vous : trame minutée, rapport d'audit, objections, puis récap ou proposition.
+- « Gagné » demande une preuve de signature confirmée par Monsef. Une facture n'est pas un encaissement.
+- Un refus ou une opposition bloque tous les canaux, même après la restauration d'une sauvegarde.
+
+## Messages
+Tous les modèles du process, modifiables. Une relance s'appuie sur un échange réel. L'outil respecte les délais, les heures et les règles de prospection indiqués dans le process. Aucun robot d'envoi, aucune connexion automatique aux messageries privées.
+
+## Livraison et suivi
+- L'accueil démarre une seule fois, quand le contrat signé et le paiement sont confirmés. Aucun mot de passe dans les notes : les accès se donnent par invitation.
+- Le client n'a pas besoin de compte dans l'outil. Pages, formulaires et livrables sortent en fichiers ou en liens que Monsef partage lui-même ; il importe ou note les réponses.
+- Chaque validation porte sur une version précise. Un nouveau dépôt demande une nouvelle validation.
+- Les rapports et bilans utilisent les données de l'outil. Un chiffre manquant est signalé avant l'envoi.
+
+## Contenu
+Observation avec source et date, idée, accroche visuelle, texte et parlée, script de 30 à 45 secondes, montage par Shorts Factory, relecture, publication confirmée, mesures, puis proposition d'amélioration à valider. Aucun nom de client sans accord. Les chiffres publics d'un concurrent ne sont pas mélangés aux mesures privées de Monsef.

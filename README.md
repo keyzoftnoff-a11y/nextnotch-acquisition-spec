@@ -1,13 +1,24 @@
-# NextNotch OS — V2
-Cahier des charges public autonome pour la communauté de Nicola Trying. Ce dépôt n'est ni le logiciel, ni un accès au second cerveau. **Reconstruction complète from scratch (clean-slate absolu)** : la V1 est considérée comme jetée (1/100) et aucune ligne de son code maison ne doit être reprise. La V2 vise un standard **100/100** avec audit critique intransigeant — c'est **l'exigence de livraison, pas une affirmation de fonctionnement**.
+# NextNotch OS : finir la version complète
 
-## Résultat attendu
-Un cockpit local de vente, de contenu et d'opérations, **beau, rapide et faible en RAM** (mode 1 onglet `localhost`/PWA par défaut + coquille Tauri v2 Rust optionnelle, jamais Electron), qui relie le **contexte (Brain)**, toute la **data métier** et **l'exécution des agents (T3/ORCH)**. L'utilisateur passe de la recherche de vrais prospects à l'appel, au suivi, au contenu et à la livraison/Preview Studio sans friction ni jonglage entre 10 outils. Pas de serveur cloud obligatoire, pas de faux KPI, pas de LLM pour calculer des chiffres.
+**Ce que Monsef veut créer.** Monsef a un TDAH et repousse tout, surtout la prospection. L'outil l'aide à trouver des clients et le guide pas à pas : qui appeler, quoi dire, quand relancer, puis le rendez-vous, la proposition, le paiement, la livraison et le suivi pendant 90 jours. À l'ouverture, il voit une seule chose à faire, déjà préparée. Il peut aussi piloter l'outil avec Claude Code, Codex ou Antigravity.
 
-Commence par [START_HERE.md](START_HERE.md) puis [AGENTS.md](AGENTS.md) (mode **100 % autonome, 5 vagues auto-enchaînées, table de routage subagents, zéro blocage humain**), puis les documents indexés — en particulier [AUDIT V1](docs/V1-DEFECTS.md), [DESIGN & DA](docs/DESIGN.md), [CHECKLIST](docs/CHECKLIST.md) et [ACCEPTANCE](docs/ACCEPTANCE.md). Ne publier aucune donnée privée.
+**Où on en est.** La version livrée le 29 décembre 2026 marche, mais s'arrête après les appels. Il faut maintenant la version finale complète.
 
-Aucun engagement de licence concernant un logiciel futur ne résulte de ces documents ; les licences des sources tierces s'appliquent.
+## Pour lancer
+1. Ouvre Claude Code dans le projet source de cette version, sans le mode plan, et autorise les actions du projet. Sinon il s'arrêtera pour demander.
+2. Envoie : « Clone ou mets à jour https://github.com/keyzoftnoff-a11y/nextnotch-acquisition-spec, lis PROMPT.md et exécute-le jusqu'au bout. »
+3. Après une coupure, envoie : « Relis CLAUDE.md et AVANCEMENT.md, reprends à la première ligne non terminée et continue jusqu'à la fin. »
 
-[Prompt final prêt à copier-coller](PROMPT.md). Le prompt est le point d'entrée autonome ; `AGENTS.md`, `docs/DESIGN.md` et la checklist constituent les exigences complètes.
+Ce sera long et ça peut consommer beaucoup de quota. Les règles de ce projet passent avant tes préférences habituelles d'économie de tokens. Elles ne changent rien à tes réglages globaux, ni à tes règles de sécurité.
 
-La checklist principale contient 190 assertions (dont les gates bloquants Design/Stack/RAM `U29`–`U32`) ; 256 sous-tests fournisseurs (exécutés via 1 matrice paramétrée, avec distinction explicite `portable` vs `optional-contract`) complètent la recette (**446 IDs au total**). Le JSON machine (`docs/CHECKLIST-MANIFEST.json`) facilite la vérification de couverture par script.
+## Les fichiers
+- [PROMPT.md](PROMPT.md) : la mission.
+- [CLAUDE.md](CLAUDE.md) : les règles fixes, la boucle et la définition de « fini ». [AGENTS.md](AGENTS.md) y renvoie.
+- [docs/process-agence.md](docs/process-agence.md) : les 11 étapes que l'outil doit couvrir, avec tous les messages.
+- [docs/MISSION.md](docs/MISSION.md) : ce que fait chaque partie de l'outil.
+- [docs/DESIGN.md](docs/DESIGN.md) : écrans et règles anti-TDAH.
+- [docs/PROVIDERS.md](docs/PROVIDERS.md) : connexions, sources et licences.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : données, sécurité et ligne de commande.
+- [docs/CHECKLIST.md](docs/CHECKLIST.md) : contrôles à passer.
+
+Dépôt public : aucune donnée privée ni clé ici.

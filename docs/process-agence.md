@@ -1,7 +1,7 @@
 > **OBJECTIF POUR L'OUTIL**
 > L'outil doit permettre à Monsef de faire tout ce qui est décrit dans ce fichier, seul, du premier contact à la fin des 90 jours.
 > Chaque étape, case, message, règle et checklist doit avoir sa réponse dans l'outil. Si un besoin n'est pas couvert, l'outil n'est pas terminé.
-> Les textes et les délais sont des modèles modifiables. En cas de contradiction, le prompt envoyé avec ce fichier passe avant : aucun envoi automatique, et seuls les éléments qu'il supprime sont exclus.
+> Les textes et les délais sont des modèles modifiables. En cas de contradiction, PROMPT.md et CLAUDE.md passent avant : aucun envoi automatique, et seuls les éléments que PROMPT.md supprime sont exclus.
 
 # The Great Lockin : le process complet
 
