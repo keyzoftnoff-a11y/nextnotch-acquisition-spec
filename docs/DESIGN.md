@@ -1,6 +1,6 @@
 # Écrans et règles anti-TDAH
 
-Garde l'interface React, Tailwind et la police Geist de la version livrée. Améliore-la et complète-la, sans la refaire de zéro.
+Pour l'aspect, suivre [DIRECTION-ARTISTIQUE.md](DIRECTION-ARTISTIQUE.md) : l'interface de la v3 est entièrement refaite, avec React et Tailwind. Les règles ci-dessous restent obligatoires.
 
 ## Règles sur tous les écrans
 - Une action principale visible. Deux suivantes au maximum.
@@ -20,7 +20,7 @@ Garde l'interface React, Tailwind et la police Geist de la version livrée. Amé
 - Garde les touches 1 à 8 de la version livrée. Elles sont inactives dans un champ de texte. Refus et opposition demandent une confirmation.
 
 ## Aspect
-- Sombre par défaut, clair en un clic. Moderne, net et agréable, avec une vraie hiérarchie. Pas de copie d'une interface existante.
+- Sombre par défaut, clair en un clic. Voir la direction artistique.
 - Contrastes WCAG AA, navigation au clavier, animations réduites si le système le demande.
 - États distincts : démo, vide, hors ligne, partiel, bloqué, échec, ancien, à valider, quota atteint, clé absente.
 

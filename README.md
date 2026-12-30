@@ -17,6 +17,7 @@ Ce sera long et ça peut consommer beaucoup de quota. Les règles de ce projet p
 - [CLAUDE.md](CLAUDE.md) : les règles fixes, la boucle et la définition de « fini ». [AGENTS.md](AGENTS.md) y renvoie.
 - [docs/process-agence.md](docs/process-agence.md) : les 11 étapes que l'outil doit couvrir, avec tous les messages.
 - [docs/MISSION.md](docs/MISSION.md) : ce que fait chaque partie de l'outil.
+- [docs/DIRECTION-ARTISTIQUE.md](docs/DIRECTION-ARTISTIQUE.md) : l'aspect de la nouvelle interface.
 - [docs/DESIGN.md](docs/DESIGN.md) : écrans et règles anti-TDAH.
 - [docs/PROVIDERS.md](docs/PROVIDERS.md) : connexions, sources et licences.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : données, sécurité et ligne de commande.
