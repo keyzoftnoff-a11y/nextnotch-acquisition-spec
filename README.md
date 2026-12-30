@@ -2,7 +2,7 @@
 
 **Ce que Monsef veut créer.** Monsef a un TDAH et repousse tout, surtout la prospection. L'outil l'aide à trouver des clients et le guide pas à pas : qui appeler, quoi dire, quand relancer, puis le rendez-vous, la proposition, le paiement, la livraison et le suivi pendant 90 jours. À l'ouverture, il voit une seule chose à faire, déjà préparée. Il peut aussi piloter l'outil avec Claude Code, Codex ou Antigravity.
 
-**Où on en est.** La v3 du 30 décembre 2026 couvre le parcours complet. La suite est dans [docs/V4.md](docs/V4.md) : 27 corrections, 9 ajouts, puis le design. **Ce fichier passe avant les autres.**
+**Où on en est.** La v3 du 30 décembre 2026 couvre le parcours complet. La suite est dans [docs/V4.md](docs/V4.md) : 27 corrections, 10 ajouts, puis le design. **Ce fichier passe avant les autres.**
 
 ## Pour lancer
 1. Ouvre Claude Code dans le projet source de cette version, sans le mode plan, et autorise les actions du projet. Sinon il s'arrêtera pour demander.
